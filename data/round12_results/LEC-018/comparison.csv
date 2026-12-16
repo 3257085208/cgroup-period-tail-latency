@@ -1,0 +1,15 @@
+track,scope,arm,ratio,lo,hi,n_blocks
+micro1,max_gap_ms_vs_H5,H10_Bpc,2.2826,2.1933,2.3631,5
+micro1,throughput_mops_vs_H5,H10_Bpc,1.011,1.0087,1.0135,5
+micro1,max_gap_ms_vs_H5,H25_Bpc,3.679,3.665,3.6993,5
+micro1,throughput_mops_vs_H5,H25_Bpc,1.0137,1.0123,1.0151,5
+micro1,max_gap_ms_vs_H5,H50,2.7894,2.7173,2.8635,5
+micro1,throughput_mops_vs_H5,H50,1.0077,1.0058,1.0095,5
+micro1,max_gap_ms_vs_H5,H5_Bc,1.341,1.3349,1.3472,5
+micro1,throughput_mops_vs_H5,H5_Bc,1.0017,0.9986,1.004,5
+micro1,max_gap_ms_vs_H5,H5_Bpc,1.3632,1.3332,1.414,5
+micro1,throughput_mops_vs_H5,H5_Bpc,1.0092,1.0071,1.0112,5
+micro1,max_gap_ms_vs_H5,S5_B,0.6227,0.5888,0.6587,5
+micro1,throughput_mops_vs_H5,S5_B,1.0024,1.0013,1.0042,5
+micro1,max_gap_ms_vs_H5,free,0.5348,0.4658,0.614,5
+micro1,throughput_mops_vs_H5,free,2.0033,1.9959,2.0107,5

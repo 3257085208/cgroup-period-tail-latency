@@ -1,0 +1,68 @@
+{
+  "total_runs_or_stage_units": 1633,
+  "total_generated_requests_accounted": 184980168,
+  "total_warmup_or_pilot_excluded": 3397462,
+  "total_formally_analyzed_requests": 181582706,
+  "rounds": [
+    {
+      "round": "R5-R6 (incl. cpu sweeps)",
+      "category": "continuous_compute_microbenchmark",
+      "runs": 634,
+      "generated_requests": 0,
+      "warmup_or_pilot_excluded": 0,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 0,
+      "notes": "634 continuous compute gap runs across Xeon/EPYC/Intel batches; measured in gap intervals rather than RPC requests."
+    },
+    {
+      "round": "R8",
+      "category": "F1_F2_F3_F4_redis_lua",
+      "runs": 299,
+      "generated_requests": 24827074,
+      "warmup_or_pilot_excluded": 1800396,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 23026678,
+      "notes": "F1/F4 trimmed strictly to formal [5, 35) s window; missing closed files f3c1_00T6 & f3c16_36T0 disclosed; F6 multi-line GET (resp bug) excluded separately."
+    },
+    {
+      "round": "R9",
+      "category": "phase_drift_schedules",
+      "runs": 120,
+      "generated_requests": 14760000,
+      "warmup_or_pilot_excluded": 360000,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 14400000,
+      "notes": "120 formal alternating/fixed/sweep runs (14.4M requests) + 3 preflight runs (360k excluded)."
+    },
+    {
+      "round": "R10",
+      "category": "hierarchy_controls_get_nginx",
+      "runs": 400,
+      "generated_requests": 45264086,
+      "warmup_or_pilot_excluded": 1237066,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 44027020,
+      "notes": "400 formal runs (19.8M burst, 17.03M closed, 3.6M GET, 3.6M nginx) + 6 pilot + 4 preflight runs excluded."
+    },
+    {
+      "round": "R11",
+      "category": "C0_5s_adaptive_control",
+      "runs": 60,
+      "generated_requests": 62135742,
+      "warmup_or_pilot_excluded": 0,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 62135742,
+      "notes": "60 runs, 240 formal 60s stages (2,880 monitoring windows, 480 APC windows; pre-stage pilot excluded)."
+    },
+    {
+      "round": "R12",
+      "category": "cross_isa_burst_sort_http_cfast",
+      "runs": 120,
+      "generated_requests": 37993266,
+      "warmup_or_pilot_excluded": 0,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 37993266,
+      "notes": "120 micro1 runs across 3 ISAs/kernels + formal app traces (LEC-069=27,263,470, LEC-058=10,729,796, LEC-018=0); LEC-039 preflight SKIP preserved."
+    }
+  ]
+}

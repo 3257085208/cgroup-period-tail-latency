@@ -1,0 +1,61 @@
+{
+  "utc": "2026-12-16T13:18:35Z",
+  "node": "localhost",
+  "arch": "aarch64",
+  "cpus": 1,
+  "kernel": "6.1.0-47-arm64",
+  "python": "3.11.2",
+  "mem_mb": 5928.2,
+  "disk_free_mb": 20664.1,
+  "cgroup_fstype": "cgroup2",
+  "gcc": "/usr/bin/gcc",
+  "redis": null,
+  "safety": {
+    "ok": true,
+    "load1": 0.21,
+    "load5": 0.06,
+    "load15": 0.02,
+    "idle_pct": 100.0,
+    "steal_pct": 0.0,
+    "active_services": [],
+    "reasons": []
+  },
+  "compiled": {
+    "micro_work": "/tmp/r12_bin/micro_work",
+    "http_work": "/tmp/r12_bin/http_work"
+  },
+  "compile_err": null,
+  "micro_smoke": {
+    "batch_iters": 2197,
+    "batches": 202667,
+    "iters": 445259399,
+    "wall_ns": 600001800,
+    "cpu_ns": 599184280,
+    "cpu_ratio": 0.998637,
+    "throughput_mops": 742.0968,
+    "thresh_us": 200,
+    "n_gaps": 1,
+    "max_gap_ms": 0.2038,
+    "gap_p50_ms": 0.2038,
+    "gap_p95_ms": 0.2038,
+    "gap_p99_ms": 0.2038,
+    "ge_1ms": 0,
+    "ge_2ms": 0,
+    "ge_5ms": 0,
+    "ge_10ms": 0,
+    "ge_20ms": 0,
+    "ge_50ms": 0,
+    "sink": 8490709796793194791
+  },
+  "subtree": "/sys/fs/cgroup/r12_delegated",
+  "subtree_err": null,
+  "burst_probe": {
+    "supported": true,
+    "quota_2550_accepted": true,
+    "quota_plus_1_rejected_einval": true
+  },
+  "calibration": null,
+  "cal_err": null,
+  "recommended_role": "1vcpu_micro",
+  "skip_reasons": []
+}

@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-16T13:16:40Z",
+  "node": "localhost",
+  "arch": "x86_64",
+  "cpus": 1,
+  "kernel": "6.1.0-50-cloud-amd64",
+  "python": "3.11.2",
+  "mem_mb": 470.0,
+  "disk_free_mb": 7680.1,
+  "cgroup_fstype": "cgroup2",
+  "gcc": "/usr/bin/gcc",
+  "redis": null,
+  "safety": {
+    "ok": false,
+    "load1": 0.0,
+    "load5": 0.0,
+    "load15": 0.0,
+    "idle_pct": 100.0,
+    "steal_pct": 0.0,
+    "active_services": [
+      {
+        "pid": 3394190,
+        "pcpu": 50.0,
+        "comm": "ps"
+      }
+    ],
+    "reasons": [
+      "active_services=[{'pid': 3394190, 'pcpu': 50.0, 'comm': 'ps'}]"
+    ]
+  },
+  "compiled": {
+    "micro_work": "/tmp/r12_bin/micro_work",
+    "http_work": "/tmp/r12_bin/http_work"
+  },
+  "compile_err": null,
+  "micro_smoke": {
+    "batch_iters": 494,
+    "batches": 220522,
+    "iters": 108937868,
+    "wall_ns": 600001848,
+    "cpu_ns": 592682300,
+    "cpu_ratio": 0.987801,
+    "throughput_mops": 181.5626,
+    "thresh_us": 200,
+    "n_gaps": 15,
+    "max_gap_ms": 29.1157,
+    "gap_p50_ms": 0.5741,
+    "gap_p95_ms": 28.5215,
+    "gap_p99_ms": 28.5215,
+    "ge_1ms": 7,
+    "ge_2ms": 7,
+    "ge_5ms": 6,
+    "ge_10ms": 6,
+    "ge_20ms": 6,
+    "ge_50ms": 0,
+    "sink": 6014955023636515932
+  },
+  "subtree": "/sys/fs/cgroup/r12_delegated",
+  "subtree_err": null,
+  "burst_probe": {
+    "supported": true,
+    "quota_2550_accepted": true,
+    "quota_plus_1_rejected_einval": true
+  },
+  "calibration": null,
+  "cal_err": null,
+  "recommended_role": "SKIP",
+  "skip_reasons": [
+    "active_services=[{'pid': 3394190, 'pcpu': 50.0, 'comm': 'ps'}]"
+  ]
+}

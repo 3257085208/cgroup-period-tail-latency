@@ -1,0 +1,7 @@
+round,category,runs,generated_requests,warmup_or_pilot_excluded,protocol_bug_excluded,formally_analyzed_requests,notes
+R5-R6 (incl. cpu sweeps),continuous_compute_microbenchmark,634,0,0,0,0,634 continuous compute gap runs across Xeon/EPYC/Intel batches; measured in gap intervals rather than RPC requests.
+R8,F1_F2_F3_F4_redis_lua,299,24827074,1800396,0,23026678,"F1/F4 trimmed strictly to formal [5, 35) s window; missing closed files f3c1_00T6 & f3c16_36T0 disclosed; F6 multi-line GET (resp bug) excluded separately."
+R9,phase_drift_schedules,120,14760000,360000,0,14400000,120 formal alternating/fixed/sweep runs (14.4M requests) + 3 preflight runs (360k excluded).
+R10,hierarchy_controls_get_nginx,400,45264086,1237066,0,44027020,"400 formal runs (19.8M burst, 17.03M closed, 3.6M GET, 3.6M nginx) + 6 pilot + 4 preflight runs excluded."
+R11,C0_5s_adaptive_control,60,62135742,0,0,62135742,"60 runs, 240 formal 60s stages (2,880 monitoring windows, 480 APC windows; pre-stage pilot excluded)."
+R12,cross_isa_burst_sort_http_cfast,120,37993266,0,0,37993266,"120 micro1 runs across 3 ISAs/kernels + formal app traces (LEC-069=27,263,470, LEC-058=10,729,796, LEC-018=0); LEC-039 preflight SKIP preserved."

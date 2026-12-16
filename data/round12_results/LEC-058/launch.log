@@ -1,0 +1,153 @@
+=== Round 12 launch on iZwz9a7qbq8w6z0cj035o1Z at 2026-12-16T13:20:46Z ===
+[micro1] b=00 arm=free     ratio=1.000 max=80.33ms ge10=5 thr=0 burst_us=0
+[micro1] b=00 arm=S5_B     ratio=0.496 max=106.95ms ge10=4 thr=1980 burst_us=13057
+[micro1] b=00 arm=H5_Bc    ratio=0.499 max=69.85ms ge10=68 thr=1869 burst_us=268539
+[micro1] b=00 arm=H25_Bpc  ratio=0.503 max=65.92ms ge10=237 thr=366 burst_us=425620
+[micro1] b=00 arm=H5       ratio=0.494 max=263.43ms ge10=4 thr=1882 burst_us=0
+[micro1] b=00 arm=H10_Bpc  ratio=0.504 max=26.11ms ge10=72 thr=1029 burst_us=319182
+[micro1] b=00 arm=H50      ratio=0.494 max=309.20ms ge10=194 thr=151 burst_us=0
+[micro1] b=00 arm=H5_Bpc   ratio=0.505 max=38.13ms ge10=22 thr=2101 burst_us=59483
+[micro1] b=01 arm=H5_Bpc   ratio=0.505 max=32.65ms ge10=13 thr=1958 burst_us=108672
+[micro1] b=01 arm=S5_B     ratio=0.500 max=10.89ms ge10=2 thr=1987 burst_us=5039
+[micro1] b=01 arm=H10_Bpc  ratio=0.498 max=239.96ms ge10=37 thr=1074 burst_us=148100
+[micro1] b=01 arm=H25_Bpc  ratio=0.502 max=204.53ms ge10=347 thr=463 burst_us=62836
+[micro1] b=01 arm=H50      ratio=0.501 max=32.27ms ge10=204 thr=180 burst_us=0
+[micro1] b=01 arm=free     ratio=1.000 max=13.73ms ge10=1 thr=0 burst_us=0
+[micro1] b=01 arm=H5       ratio=0.496 max=47.73ms ge10=13 thr=1744 burst_us=0
+[micro1] b=01 arm=H5_Bc    ratio=0.500 max=19.74ms ge10=97 thr=1568 burst_us=501105
+[micro1] b=02 arm=H5_Bpc   ratio=0.503 max=77.25ms ge10=11 thr=2184 burst_us=10566
+[micro1] b=02 arm=H10_Bpc  ratio=0.494 max=239.61ms ge10=16 thr=1157 burst_us=28576
+[micro1] b=02 arm=H5_Bc    ratio=0.499 max=46.63ms ge10=87 thr=1802 burst_us=447027
+[micro1] b=02 arm=H25_Bpc  ratio=0.505 max=51.80ms ge10=228 thr=336 burst_us=561487
+[micro1] b=02 arm=free     ratio=1.000 max=22.64ms ge10=3 thr=0 burst_us=0
+[micro1] b=02 arm=H50      ratio=0.500 max=27.19ms ge10=200 thr=161 burst_us=0
+[micro1] b=02 arm=H5       ratio=0.500 max=26.24ms ge10=37 thr=2013 burst_us=0
+[micro1] b=02 arm=S5_B     ratio=0.498 max=86.23ms ge10=11 thr=2049 burst_us=9642
+[micro1] b=03 arm=H5_Bc    ratio=0.500 max=30.74ms ge10=97 thr=1702 burst_us=359338
+[micro1] b=03 arm=H5       ratio=0.498 max=72.52ms ge10=23 thr=2028 burst_us=0
+[micro1] b=03 arm=free     ratio=1.000 max=15.76ms ge10=1 thr=0 burst_us=0
+[micro1] b=03 arm=H10_Bpc  ratio=0.505 max=38.65ms ge10=65 thr=994 burst_us=231822
+[micro1] b=03 arm=H5_Bpc   ratio=0.500 max=87.15ms ge10=22 thr=1925 burst_us=57380
+[micro1] b=03 arm=S5_B     ratio=0.497 max=66.43ms ge10=10 thr=2213 burst_us=12349
+[micro1] b=03 arm=H25_Bpc  ratio=0.502 max=71.38ms ge10=169 thr=268 burst_us=781073
+[micro1] b=03 arm=H50      ratio=0.500 max=33.21ms ge10=200 thr=137 burst_us=0
+[micro1] b=04 arm=H5       ratio=0.500 max=31.66ms ge10=19 thr=1873 burst_us=0
+[micro1] b=04 arm=H5_Bpc   ratio=0.504 max=27.55ms ge10=45 thr=1763 burst_us=196412
+[micro1] b=04 arm=H50      ratio=0.500 max=56.19ms ge10=106 thr=135 burst_us=0
+[micro1] b=04 arm=S5_B     ratio=0.495 max=48.65ms ge10=10 thr=1982 burst_us=16587
+[micro1] b=04 arm=H10_Bpc  ratio=0.503 max=77.90ms ge10=65 thr=987 burst_us=276546
+[micro1] b=04 arm=free     ratio=0.999 max=24.30ms ge10=1 thr=0 burst_us=0
+[micro1] b=04 arm=H25_Bpc  ratio=0.502 max=39.41ms ge10=239 thr=332 burst_us=737986
+[micro1] b=04 arm=H5_Bc    ratio=0.488 max=246.37ms ge10=77 thr=1674 burst_us=249263
+[A3] b=00 arm=H10_Bpc  arr=periodic_200ms    burst:p99=125.84ms closed:p99=25.85ms dt=29.3s
+[A3] b=00 arm=H50      arr=periodic_200ms    burst:p99=139.20ms closed:p99=29.13ms dt=29.4s
+[A3] b=00 arm=H5_Bpc   arr=periodic_200ms    burst:p99=128.86ms closed:p99=16.29ms dt=29.5s
+[A3] b=00 arm=H25_Bpc  arr=periodic_200ms    burst:p99=121.51ms closed:p99=38.90ms dt=29.4s
+[A3] b=00 arm=H100     arr=periodic_200ms    burst:p99=102.09ms closed:p99=51.89ms dt=29.3s
+[A3] b=00 arm=S5_B     arr=periodic_200ms    burst:p99=131.45ms closed:p99=9.26ms dt=29.4s
+[A3] b=00 arm=H5_Bc    arr=periodic_200ms    burst:p99=133.26ms closed:p99=17.32ms dt=29.5s
+[A3] b=00 arm=H5       arr=periodic_200ms    burst:p99=150.04ms closed:p99=12.63ms dt=29.5s
+[A3] b=01 arm=H5_Bc    arr=periodic_200ms    burst:p99=143.08ms closed:p99=16.94ms dt=29.4s
+[A3] b=01 arm=H50      arr=periodic_200ms    burst:p99=121.64ms closed:p99=29.45ms dt=29.4s
+[A3] b=01 arm=S5_B     arr=periodic_200ms    burst:p99=143.61ms closed:p99=9.45ms dt=29.5s
+[A3] b=01 arm=H25_Bpc  arr=periodic_200ms    burst:p99=108.43ms closed:p99=47.11ms dt=29.3s
+[A3] b=01 arm=H10_Bpc  arr=periodic_200ms    burst:p99=178.28ms closed:p99=26.43ms dt=29.5s
+[A3] b=01 arm=H5       arr=periodic_200ms    burst:p99=133.22ms closed:p99=15.60ms dt=29.3s
+[A3] b=01 arm=H5_Bpc   arr=periodic_200ms    burst:p99=130.20ms closed:p99=11.41ms dt=29.3s
+[A3] b=01 arm=H100     arr=periodic_200ms    burst:p99=86.28ms closed:p99=53.99ms dt=29.3s
+[A3] b=02 arm=H5_Bpc   arr=periodic_200ms    burst:p99=122.16ms closed:p99=13.71ms dt=29.4s
+[A3] b=02 arm=H25_Bpc  arr=periodic_200ms    burst:p99=99.61ms closed:p99=47.41ms dt=29.2s
+[A3] b=02 arm=H5       arr=periodic_200ms    burst:p99=128.52ms closed:p99=9.85ms dt=29.4s
+[A3] b=02 arm=H5_Bc    arr=periodic_200ms    burst:p99=133.74ms closed:p99=15.47ms dt=29.4s
+[A3] b=02 arm=H10_Bpc  arr=periodic_200ms    burst:p99=180.72ms closed:p99=27.03ms dt=29.4s
+[A3] b=02 arm=S5_B     arr=periodic_200ms    burst:p99=129.56ms closed:p99=12.08ms dt=29.5s
+[A3] b=02 arm=H100     arr=periodic_200ms    burst:p99=70.67ms closed:p99=51.55ms dt=29.2s
+[A3] b=02 arm=H50      arr=periodic_200ms    burst:p99=115.79ms closed:p99=52.06ms dt=29.4s
+[A3] b=03 arm=H5_Bc    arr=periodic_200ms    burst:p99=135.84ms closed:p99=17.62ms dt=29.4s
+[A3] b=03 arm=H100     arr=periodic_200ms    burst:p99=116.69ms closed:p99=51.78ms dt=29.5s
+[A3] b=03 arm=H5       arr=periodic_200ms    burst:p99=135.65ms closed:p99=11.68ms dt=29.5s
+[A3] b=03 arm=H10_Bpc  arr=periodic_200ms    burst:p99=117.57ms closed:p99=27.79ms dt=29.4s
+[A3] b=03 arm=H25_Bpc  arr=periodic_200ms    burst:p99=108.18ms closed:p99=49.66ms dt=29.4s
+[A3] b=03 arm=H5_Bpc   arr=periodic_200ms    burst:p99=172.74ms closed:p99=14.10ms dt=29.4s
+[A3] b=03 arm=H50      arr=periodic_200ms    burst:p99=178.73ms closed:p99=51.36ms dt=29.4s
+[A3] b=03 arm=S5_B     arr=periodic_200ms    burst:p99=159.28ms closed:p99=9.68ms dt=29.3s
+[A3] b=04 arm=H5_Bpc   arr=periodic_200ms    burst:p99=166.48ms closed:p99=17.35ms dt=29.5s
+[A3] b=04 arm=H100     arr=periodic_200ms    burst:p99=121.01ms closed:p99=53.29ms dt=29.3s
+[A3] b=04 arm=H5_Bc    arr=periodic_200ms    burst:p99=179.05ms closed:p99=20.38ms dt=29.2s
+[A3] b=04 arm=H10_Bpc  arr=periodic_200ms    burst:p99=124.46ms closed:p99=27.25ms dt=29.3s
+[A3] b=04 arm=S5_B     arr=periodic_200ms    burst:p99=362.46ms closed:p99=9.15ms dt=29.5s
+[A3] b=04 arm=H25_Bpc  arr=periodic_200ms    burst:p99=123.67ms closed:p99=40.13ms dt=29.2s
+[A3] b=04 arm=H50      arr=periodic_200ms    burst:p99=216.01ms closed:p99=53.02ms dt=29.3s
+[A3] b=04 arm=H5       arr=periodic_200ms    burst:p99=136.52ms closed:p99=13.86ms dt=29.3s
+[A3] b=05 arm=S5_B     arr=periodic_200ms    burst:p99=358.05ms closed:p99=9.06ms dt=29.5s
+[A3] b=05 arm=H100     arr=periodic_200ms    burst:p99=118.35ms closed:p99=53.10ms dt=29.4s
+[A3] b=05 arm=H5_Bc    arr=periodic_200ms    burst:p99=393.46ms closed:p99=16.72ms dt=29.3s
+[A3] b=05 arm=H5       arr=periodic_200ms    burst:p99=129.69ms closed:p99=10.45ms dt=29.4s
+[A3] b=05 arm=H25_Bpc  arr=periodic_200ms    burst:p99=336.77ms closed:p99=50.64ms dt=29.3s
+[A3] b=05 arm=H50      arr=periodic_200ms    burst:p99=118.69ms closed:p99=29.63ms dt=29.4s
+[A3] b=05 arm=H5_Bpc   arr=periodic_200ms    burst:p99=304.61ms closed:p99=15.21ms dt=29.7s
+[A3] b=05 arm=H10_Bpc  arr=periodic_200ms    burst:p99=120.35ms closed:p99=25.60ms dt=29.4s
+[B1] b=00 arm=H50      arr=periodic_200ms    burst:p99=269.04ms closed:p99=29.79ms dt=32.4s
+[B1] b=00 arm=H25_Bpc  arr=periodic_200ms    burst:p99=136.13ms closed:p99=43.20ms dt=32.4s
+[B1] b=00 arm=H100     arr=periodic_200ms    burst:p99=300.78ms closed:p99=51.67ms dt=32.3s
+[B1] b=00 arm=H5       arr=periodic_200ms    burst:p99=148.61ms closed:p99=11.76ms dt=32.4s
+[B1] b=01 arm=H50      arr=periodic_200ms    burst:p99=367.45ms closed:p99=52.13ms dt=32.3s
+[B1] b=01 arm=H25_Bpc  arr=periodic_200ms    burst:p99=113.78ms closed:p99=45.44ms dt=32.4s
+[B1] b=01 arm=H100     arr=periodic_200ms    burst:p99=111.33ms closed:p99=53.39ms dt=32.4s
+[B1] b=01 arm=H5       arr=periodic_200ms    burst:p99=124.99ms closed:p99=13.90ms dt=32.4s
+[B1] b=02 arm=H100     arr=periodic_200ms    burst:p99=63.02ms closed:p99=51.99ms dt=32.2s
+[B1] b=02 arm=H5       arr=periodic_200ms    burst:p99=128.92ms closed:p99=11.90ms dt=32.4s
+[B1] b=02 arm=H25_Bpc  arr=periodic_200ms    burst:p99=90.03ms closed:p99=51.17ms dt=32.4s
+[B1] b=02 arm=H50      arr=periodic_200ms    burst:p99=121.52ms closed:p99=38.16ms dt=32.4s
+[B1] b=03 arm=H100     arr=periodic_200ms    burst:p99=85.24ms closed:p99=52.66ms dt=32.3s
+[B1] b=03 arm=H50      arr=periodic_200ms    burst:p99=421.13ms closed:p99=31.28ms dt=32.4s
+[B1] b=03 arm=H5       arr=periodic_200ms    burst:p99=132.33ms closed:p99=13.05ms dt=32.4s
+[B1] b=03 arm=H25_Bpc  arr=periodic_200ms    burst:p99=153.92ms closed:p99=48.43ms dt=32.3s
+[B1] b=04 arm=H50      arr=periodic_200ms    burst:p99=110.04ms closed:p99=29.18ms dt=32.4s
+[B1] b=04 arm=H5       arr=periodic_200ms    burst:p99=149.86ms closed:p99=8.98ms dt=32.4s
+[B1] b=04 arm=H25_Bpc  arr=periodic_200ms    burst:p99=91.44ms closed:p99=46.64ms dt=32.4s
+[B1] b=04 arm=H100     arr=periodic_200ms    burst:p99=112.82ms closed:p99=51.98ms dt=32.4s
+[B1] b=05 arm=H5       arr=periodic_200ms    burst:p99=138.16ms closed:p99=12.35ms dt=32.4s
+[B1] b=05 arm=H25_Bpc  arr=periodic_200ms    burst:p99=95.88ms closed:p99=53.48ms dt=32.3s
+[B1] b=05 arm=H50      arr=periodic_200ms    burst:p99=162.38ms closed:p99=28.93ms dt=32.3s
+[B1] b=05 arm=H100     arr=periodic_200ms    burst:p99=83.98ms closed:p99=51.25ms dt=32.3s
+[B1] b=06 arm=H50      arr=periodic_200ms    burst:p99=180.44ms closed:p99=30.79ms dt=32.4s
+[B1] b=06 arm=H5       arr=periodic_200ms    burst:p99=147.18ms closed:p99=12.49ms dt=32.4s
+[B1] b=06 arm=H25_Bpc  arr=periodic_200ms    burst:p99=136.76ms closed:p99=41.43ms dt=32.3s
+[B1] b=06 arm=H100     arr=periodic_200ms    burst:p99=113.31ms closed:p99=52.30ms dt=32.4s
+[B1] b=07 arm=H5       arr=periodic_200ms    burst:p99=290.47ms closed:p99=9.03ms dt=32.3s
+[B1] b=07 arm=H25_Bpc  arr=periodic_200ms    burst:p99=95.55ms closed:p99=41.62ms dt=32.4s
+[B1] b=07 arm=H50      arr=periodic_200ms    burst:p99=108.24ms closed:p99=30.02ms dt=32.6s
+[B1] b=07 arm=H100     arr=periodic_200ms    burst:p99=63.24ms closed:p99=52.80ms dt=32.3s
+[B4] b=00 arm=H25_Bpc  arr=periodic_200ms    burst:p99=81.37ms closed:p99=50.67ms dt=32.2s
+[B4] b=00 arm=H100     arr=periodic_200ms    burst:p99=83.85ms closed:p99=53.40ms dt=32.3s
+[B4] b=00 arm=H50      arr=periodic_200ms    burst:p99=79.13ms closed:p99=37.99ms dt=32.3s
+[B4] b=00 arm=H5       arr=periodic_200ms    burst:p99=100.67ms closed:p99=12.24ms dt=32.3s
+[B4] b=01 arm=H5       arr=periodic_200ms    burst:p99=99.38ms closed:p99=11.54ms dt=32.2s
+[B4] b=01 arm=H100     arr=periodic_200ms    burst:p99=88.65ms closed:p99=51.30ms dt=32.2s
+[B4] b=01 arm=H25_Bpc  arr=periodic_200ms    burst:p99=64.71ms closed:p99=38.27ms dt=32.3s
+[B4] b=01 arm=H50      arr=periodic_200ms    burst:p99=83.54ms closed:p99=51.42ms dt=32.3s
+[B4] b=02 arm=H5       arr=periodic_200ms    burst:p99=100.38ms closed:p99=10.20ms dt=32.3s
+[B4] b=02 arm=H100     arr=periodic_200ms    burst:p99=182.96ms closed:p99=52.67ms dt=32.3s
+[B4] b=02 arm=H25_Bpc  arr=periodic_200ms    burst:p99=72.53ms closed:p99=39.90ms dt=32.2s
+[B4] b=02 arm=H50      arr=periodic_200ms    burst:p99=133.15ms closed:p99=29.75ms dt=32.2s
+[B4] b=03 arm=H25_Bpc  arr=periodic_200ms    burst:p99=59.55ms closed:p99=45.44ms dt=32.3s
+[B4] b=03 arm=H5       arr=periodic_200ms    burst:p99=92.85ms closed:p99=10.95ms dt=32.3s
+[B4] b=03 arm=H50      arr=periodic_200ms    burst:p99=75.43ms closed:p99=35.27ms dt=32.2s
+[B4] b=03 arm=H100     arr=periodic_200ms    burst:p99=87.03ms closed:p99=52.55ms dt=32.3s
+[B4] b=04 arm=H50      arr=periodic_200ms    burst:p99=84.66ms closed:p99=47.97ms dt=32.3s
+[B4] b=04 arm=H25_Bpc  arr=periodic_200ms    burst:p99=66.60ms closed:p99=51.23ms dt=32.2s
+[B4] b=04 arm=H5       arr=periodic_200ms    burst:p99=154.83ms closed:p99=10.40ms dt=32.3s
+[B4] b=04 arm=H100     arr=periodic_200ms    burst:p99=76.18ms closed:p99=51.59ms dt=32.2s
+[B4] b=05 arm=H50      arr=periodic_200ms    burst:p99=88.40ms closed:p99=35.36ms dt=32.3s
+[B4] b=05 arm=H25_Bpc  arr=periodic_200ms    burst:p99=69.21ms closed:p99=45.69ms dt=32.2s
+[B4] b=05 arm=H5       arr=periodic_200ms    burst:p99=107.05ms closed:p99=12.27ms dt=32.3s
+[B4] b=05 arm=H100     arr=periodic_200ms    burst:p99=44.41ms closed:p99=53.51ms dt=32.2s
+[B4] b=06 arm=H50      arr=periodic_200ms    burst:p99=93.89ms closed:p99=29.61ms dt=32.3s
+[B4] b=06 arm=H25_Bpc  arr=periodic_200ms    burst:p99=58.24ms closed:p99=41.34ms dt=32.3s
+[B4] b=06 arm=H100     arr=periodic_200ms    burst:p99=45.80ms closed:p99=51.40ms dt=32.2s
+[B4] b=06 arm=H5       arr=periodic_200ms    burst:p99=94.41ms closed:p99=15.32ms dt=32.2s
+[B4] b=07 arm=H50      arr=periodic_200ms    burst:p99=82.84ms closed:p99=51.33ms dt=32.3s
+[B4] b=07 arm=H5       arr=periodic_200ms    burst:p99=93.76ms closed:p99=14.63ms dt=32.3s
+[B4] b=07 arm=H25_Bpc  arr=periodic_200ms    burst:p99=67.72ms closed:p99=40.39ms dt=32.3s
+[B4] b=07 arm=H100     arr=periodic_200ms    burst:p99=87.05ms closed:p99=53.85ms dt=32.3s
