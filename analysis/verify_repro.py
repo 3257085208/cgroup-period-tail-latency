@@ -79,11 +79,41 @@ def verify_timeline_sample() -> dict:
     return {"a2_timeline_files": len(tl_files), "first_timeline_samples": n_lines}
 
 
+def verify_round13_claims() -> dict:
+    r13_69 = ROOT / "data" / "round13_results" / "LEC-069"
+    r13_58 = ROOT / "data" / "round13_results" / "LEC-058"
+    mv69 = list(csv.DictReader((r13_69 / "tracks" / "M_model" / "model_validation.csv").open(encoding="utf-8")))
+    mv58 = list(csv.DictReader((r13_58 / "tracks" / "M_model" / "model_validation.csv").open(encoding="utf-8")))
+    imp69_mae = statistics.mean(abs(float(r["e_model_ms"])) for r in mv69 if r["kind"] == "impulse")
+    imp58_mae = statistics.mean(abs(float(r["e_model_ms"])) for r in mv58 if r["kind"] == "impulse")
+    assert abs(imp69_mae - 2.520) < 0.01
+    assert abs(imp58_mae - 2.609) < 0.01
+
+    cw = list(csv.DictReader((r13_69 / "tracks" / "C_live_rate" / "windows.csv").open(encoding="utf-8")))
+    burst_frac = statistics.median(float(w["active_slot_frac"]) for w in cw if w["label"] == "burst")
+    closed_frac = statistics.median(float(w["active_slot_frac"]) for w in cw if w["label"] == "closed")
+    assert burst_frac <= 0.35 and closed_frac >= 0.90
+    apc_rb_400 = sum(1 for w in cw if w["arm"] == "APC_400ms" and w["label"] == "burst" and w["rollback"] == "True")
+    apc_rb_1w = sum(1 for w in cw if w["arm"] == "APC_rate_1w" and w["label"] == "burst" and w["rollback"] == "True")
+    apc_rb_2w = sum(1 for w in cw if w["arm"] == "APC_rate_2w" and w["label"] == "burst" and w["rollback"] == "True")
+    assert apc_rb_400 == 88 and apc_rb_1w == 1 and apc_rb_2w == 0
+
+    hs69 = list(csv.DictReader((r13_69 / "tracks" / "H_sib" / "runs.csv").open(encoding="utf-8")))
+    par_a5_h100 = statistics.median(int(r["parent_throttled_usec"]) for r in hs69 if r["arm"] == "A5_cont_H100") / 1e6
+    return {
+        "m_model_impulse_mae_ms": {"LEC-069": round(imp69_mae, 3), "LEC-058": round(imp58_mae, 3)},
+        "c_live_rate_burst_rollbacks": {"APC_400ms": apc_rb_400, "APC_rate_1w": apc_rb_1w, "APC_rate_2w": apc_rb_2w},
+        "c_live_rate_active_slot_frac_med": {"burst": round(burst_frac, 3), "closed": round(closed_frac, 3)},
+        "h_sib_a5_cont_h100_parent_thr_s": round(par_a5_h100, 3),
+    }
+
+
 def main() -> None:
     res = {
         "a2_repeated_measures": verify_a2_repeated_measures(),
         "cfast_window_audit": verify_cfast_windows(),
         "a2_1ms_timelines": verify_timeline_sample(),
+        "round13_remediation_audit": verify_round13_claims(),
     }
     print(json.dumps(res, indent=2))
 

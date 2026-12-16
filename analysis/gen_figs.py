@@ -338,26 +338,32 @@ def make_fig3() -> None:
     ]
 
     ys = np.arange(len(items))
-    ax_b.axvline(1.0, color="#233240", ls="--", lw=1.0, zorder=1)
+    ax_b.axhspan(-0.5, 3.5, color=VERMILION, alpha=0.045, zorder=0)
+    ax_b.axhspan(3.5, 6.5, color=SLATE, alpha=0.04, zorder=0)
+    ax_b.axhspan(6.5, 9.5, color=TEAL, alpha=0.045, zorder=0)
+    ax_b.axvline(1.0, color="#233240", ls="--", lw=1.05, zorder=1)
     for y, (_, est, lo, hi, col) in zip(ys, items):
         ax_b.errorbar(
             est, y, xerr=[[est - lo], [hi - est]],
-            fmt="o", color=col, ms=4.8, lw=1.4, capsize=2.8, zorder=4
+            fmt="o", color=col, ms=5.0, lw=1.5, capsize=3.0, zorder=4
         )
-        ax_b.text(max(hi * 1.04, 1.05) if est >= 0.8 else hi * 1.05, y,
-                  f"{est:.3f}", va="center", ha="left", fontsize=7.0, color=col, fontweight="bold")
+        ax_b.text(max(hi * 1.045, 1.055) if est >= 0.8 else hi * 1.055, y,
+                  f"{est:.3f}", va="center", ha="left", fontsize=7.4, color=col, fontweight="bold")
 
-    ax_b.axhline(3.5, color=LIGHT, lw=0.8)
-    ax_b.axhline(6.5, color=LIGHT, lw=0.8)
+    ax_b.axhline(3.5, color=LIGHT, lw=0.9)
+    ax_b.axhline(6.5, color=LIGHT, lw=0.9)
+    ax_b.text(0.22, 0.2, "Open bursts\n(5 ms worse)", fontsize=6.7, color=VERMILION, fontweight="bold", va="top")
+    ax_b.text(0.22, 4.2, "Poisson / I/O\n(neutral)", fontsize=6.7, color=SLATE, fontweight="bold", va="top")
+    ax_b.text(1.38, 8.8, "Closed loop\n(5 ms better)", fontsize=6.7, color=TEAL, fontweight="bold", va="bottom")
     ax_b.set_xscale("log")
-    ax_b.set_xlim(0.20, 2.55)
+    ax_b.set_xlim(0.20, 2.65)
     ax_b.set_xticks([0.25, 0.5, 1.0, 1.5, 2.0])
-    ax_b.set_xticklabels(["0.25×", "0.5×", "1.0×", "1.5×", "2.0×"])
+    ax_b.set_xticklabels(["0.25×", "0.5×", "1.0×", "1.5×", "2.0×"], fontsize=8.0)
     ax_b.set_yticks(ys)
-    ax_b.set_yticklabels([x[0] for x in items], fontsize=7.2)
+    ax_b.set_yticklabels([x[0] for x in items], fontsize=7.6)
     ax_b.invert_yaxis()
-    ax_b.set_xlabel("Paired geometric p99 ratio (5 ms / 50 ms; < 1 favors 5 ms)")
-    ax_b.grid(axis="x", alpha=0.2)
+    ax_b.set_xlabel("Paired geometric p99 ratio (5 ms / 50 ms; < 1 favors 5 ms)", fontsize=8.6)
+    ax_b.grid(axis="x", alpha=0.22)
     ax_b.set_title("(b) Workload inversion across arrival & concurrency", loc="left")
 
     save_fig(fig, "fig_workload_inversion")
@@ -552,7 +558,7 @@ def make_fig6() -> None:
     ax_a.set_xlabel("Two-stage timeline (s)")
     ax_a.set_ylabel("Median 5 s window q99 (ms)")
     ax_a.grid(alpha=0.2)
-    ax_a.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.46), fontsize=6.4, handlelength=1.4, handletextpad=0.4)
+    ax_a.legend(frameon=False, loc="upper right", bbox_to_anchor=(1.0, 0.48), fontsize=6.9, handlelength=1.5, handletextpad=0.4)
     ax_a.set_title("(a) Round 11 C0 window-level lag decomposition", loc="left")
 
     lx = np.array([float(r["lag_s"]) for r in lags])
@@ -561,7 +567,7 @@ def make_fig6() -> None:
     l_both = np.array([float(r["both"]) for r in lags])
 
     ax_b.axhline(1.0, color="#233240", ls="--", lw=0.9)
-    ax_b.plot(lx, l_both, "o-", color=NAVY, lw=1.8, ms=4.4, label="Combined ratio vs H5")
+    ax_b.plot(lx, l_both, "o-", color=NAVY, lw=1.8, ms=4.4, label="Combined ratio vs H5 (5 ms)")
     ax_b.plot(lx, l_burst, "^--", color=VERMILION, lw=1.3, ms=3.9, label="Burst stage")
     ax_b.plot(lx, l_closed, "s:", color=TEAL, lw=1.4, ms=3.9, label="Closed stage")
 
@@ -578,19 +584,19 @@ def make_fig6() -> None:
     ax_b.scatter([0.8], [r12_both], color=BLUE, s=34, marker="D", zorder=6,
                  label=f"R12 APC_400ms ({r12_both:.3f}× raw)")
     ax_b.annotate("R12 APC_400ms (0.8 s):\n1.014× raw (1.151× steady);\n93 burst rollbacks (q99<45 ms)",
-                  xy=(0.8, r12_both), xytext=(3.6, 2.15),
-                  fontsize=6.3, color=BLUE, fontweight="bold", va="top",
+                  xy=(0.8, r12_both), xytext=(3.8, 2.15),
+                  fontsize=6.8, color=BLUE, fontweight="bold", va="top",
                   bbox=dict(boxstyle="round,pad=0.22", fc="#f2f7fc", ec="#8aaad0", lw=0.6),
                   arrowprops=dict(arrowstyle="->", color=BLUE, lw=0.8))
-    ax_b.text(21.2, 2.24, "Closed @ 30 s:\n5.10×", fontsize=6.5, color=TEAL, fontweight="bold", va="top")
+    ax_b.text(20.6, 2.24, "Closed @ 30 s:\n5.10×", fontsize=6.9, color=TEAL, fontweight="bold", va="top")
 
     ax_b.set_xlim(-1.0, 31.5)
     ax_b.set_ylim(0.25, 2.35)
     ax_b.set_xticks([0, 5, 10, 15, 30])
     ax_b.set_xlabel("Policy transition lag (s)")
-    ax_b.set_ylabel("p99 ratio relative to fixed H5")
+    ax_b.set_ylabel("p99 ratio relative to fixed H5 (5 ms)")
     ax_b.grid(alpha=0.2)
-    ax_b.legend(frameon=False, loc="lower right", fontsize=6.3)
+    ax_b.legend(frameon=False, loc="lower right", fontsize=6.7)
     ax_b.set_title("(b) Switching-lag cliff & realized APC points", loc="left")
 
     save_fig(fig, "fig_r11_c0_apc")
@@ -736,6 +742,255 @@ def make_fig7() -> None:
     save_fig(fig, "fig_r12_validation")
 
 
+# ---------------------------------------------------------------------------
+# Figure 8: Round 13 Prop. 2 validation, W/Qc curve, H_sib collapse & Q/B_mix
+# ---------------------------------------------------------------------------
+def make_fig8_r13_mechanisms() -> None:
+    r13 = json.loads((V12_DATA / "r13_derived.json").read_text(encoding="utf-8"))
+    fig, ((ax_a, ax_b), (ax_c, ax_d)) = plt.subplots(
+        2, 2, figsize=(7.15, 5.45), layout="constrained",
+        gridspec_kw={"width_ratios": [1.0, 1.08], "height_ratios": [1.0, 1.06]},
+    )
+
+    # Panel (a): M_model Prop. 2 impulse vs finite_wave validation (LEC-069)
+    pts = r13["m_model"]["LEC-069"]["points"]
+    imp = [p for p in pts if p["kind"] == "impulse"]
+    fw = [p for p in pts if p["kind"] == "finite_wave"]
+    ax_a.plot([0, 125], [0, 125], color="#233240", ls="--", lw=1.0, label="Perfect fit ($y = x$)")
+    ax_a.fill_between([0, 125], [0, 125], [5, 130], color=TEAL, alpha=0.07)
+    ax_a.fill_between([0, 125], [max(0, -5), 120], [0, 125], color=TEAL, alpha=0.07)
+    ax_a.scatter([p["t_pred_ms"] for p in imp], [p["t_meas_ms"] for p in imp],
+                 color=NAVY, s=16, alpha=0.72, label=f"Impulses (n=120, MAE={r13['m_model']['LEC-069']['by_kind']['impulse']['mae_ms']:.2f} ms)", zorder=4)
+    ax_a.scatter([p["t_pred_ms"] for p in fw], [p["t_meas_ms"] for p in fw],
+                 color=VERMILION, marker="^", s=34, alpha=0.88, label=f"40 ms waves (n=16, MAE={r13['m_model']['LEC-069']['by_kind']['finite_wave']['mae_ms']:.1f} ms)", zorder=5)
+    ax_a.text(12.8, 94, "40 ms wave lag:\n+18 to +37 ms\n(Redis + dispatch)", fontsize=6.2, color=VERMILION, fontweight="bold")
+    ax_a.set_xlim(10, 122)
+    ax_a.set_ylim(10, 122)
+    ax_a.set_xlabel("Prop. 2 / Cor. 1 predicted completion $T_{\\mathrm{pred}}$ (ms)")
+    ax_a.set_ylabel("Measured completion $T_{\\mathrm{meas}}$ (ms)")
+    ax_a.grid(alpha=0.22)
+    ax_a.legend(frameon=False, loc="lower right", fontsize=6.3)
+    ax_a.set_title("(a) Track M_model: Prop. 2 error audit (LEC-069)", loc="left")
+
+    # Panel (b): W_ratio burst-size vs Qc scaling valley
+    wc_map = r13["w_ratio"]["LEC-069"]["wave_cpu_ms_approx"]
+    c_map = {(r["scope"], r["arm"]): (float(r["ratio"]), float(r["lo"]), float(r["hi"]))
+             for r in r13["w_ratio"]["LEC-069"]["contrasts"]}
+    rpfs = ["100", "250", "450", "600", "800"]
+    xs = [wc_map[r] for r in rpfs]
+    ax_b.axhline(1.0, color="#233240", ls="--", lw=0.9)
+    for arm, lbl, col, mk in [
+        ("H10", "H10 (Q=5.1 ms)", AMBER, "^"),
+        ("H25", "H25 (Q=12.8 ms)", BLUE, "s"),
+        ("H50", "H50 (Q=25.5 ms)", TEAL, "D"),
+        ("H100", "H100 (Q=51.0 ms)", NAVY, "o"),
+    ]:
+        ys = [c_map[(f"rpf={r}|burst|p99_vs_H5", arm)][0] for r in rpfs]
+        ax_b.plot(xs, ys, marker=mk, ms=4.5, lw=1.45, color=col, label=lbl)
+    ax_b.annotate("W=23.6 ms < Qc(H50,H100):\nH100 reaches 0.115×",
+                  xy=(wc_map["250"], 0.115), xytext=(wc_map["250"] + 6.5, 0.23),
+                  fontsize=6.5, color=NAVY, fontweight="bold",
+                  arrowprops=dict(arrowstyle="->", color=NAVY, lw=0.8),
+                  bbox=dict(boxstyle="round,pad=0.22", fc="#f3f6f8", ec="#b4c2cc", lw=0.6))
+    ax_b.set_xlim(6, 63)
+    ax_b.set_ylim(0.05, 1.58)
+    ax_b.set_xlabel("Wave CPU demand $W_{\\mathrm{burst}}$ per 200 ms frame (ms)")
+    ax_b.set_ylabel("Burst p99 ratio vs. H5 (5 ms)")
+    ax_b.grid(alpha=0.22)
+    ax_b.legend(frameon=False, loc="upper right", fontsize=6.2, ncol=2, handletextpad=0.3, columnspacing=0.6)
+    ax_b.set_title("(b) Track W_ratio: $W_{\\mathrm{burst}}/Q_c$ scaling transition", loc="left")
+
+    # Panel (c): H_sib multi-child shared-parent collapse (LEC-069 burst p99 ms)
+    hm = r13["h_sib"]["LEC-069"]["stage_medians"]
+    sib_groups = ["none", "cont_H5", "cont_H100"]
+    sib_labels = ["No sibling\n(alone)", "Sibling cont_H5\n(5 ms compute)", "Sibling cont_H100\n(100 ms compute)"]
+    x_pos = np.arange(len(sib_groups))
+    bw = 0.25
+    for idx, (apfx, lbl, col) in enumerate([("A5", "childA = 5 ms", VERMILION), ("A25", "childA = 25 ms", BLUE), ("A100", "childA = 100 ms", TEAL)]):
+        vals = [hm[f"{apfx}_{sg}|burst"] for sg in sib_groups]
+        ax_c.bar(x_pos + (idx - 1) * bw, vals, width=bw, color=col, alpha=0.88, label=lbl)
+        for bx, v in zip(x_pos + (idx - 1) * bw, vals):
+            if v > 300 or apfx == "A100":
+                ax_c.text(bx, v + 18, f"{v:.0f}" if v >= 100 else f"{v:.1f}",
+                          ha="center", va="bottom", fontsize=6.1, fontweight="bold", color=col)
+    ax_c.text(2 - bw, 1085, "6.300× vs none", ha="center", fontsize=6.4, fontweight="bold", color=VERMILION)
+    ax_c.set_xticks(x_pos)
+    ax_c.set_xticklabels(sib_labels, fontsize=7.0)
+    ax_c.set_ylim(0, 1180)
+    ax_c.set_ylabel("childA burst p99 latency (ms)")
+    ax_c.grid(axis="y", alpha=0.22)
+    ax_c.legend(frameon=False, loc="upper left", fontsize=6.3)
+    ax_c.set_title("(c) Track H_sib: shared parent contention (LEC-069)", loc="left")
+
+    # Panel (d): Q_sens & B_mix forest summary across burst (<1) and closed (>1)
+    q_map = {(r["scope"], r["arm"]): (float(r["ratio"]), float(r["lo"]), float(r["hi"]))
+             for r in r13["q_sens"]["LEC-069"]["contrasts"]}
+    b_map = {(r["scope"], r["arm"]): (float(r["ratio"]), float(r["lo"]), float(r["hi"]))
+             for r in r13["b_mix"]["LEC-069"]["contrasts"]}
+    d_rows = [
+        ("Q_sens P50C50_100 (burst)", *q_map[("P50C50_100|burst|p99_vs_P50C50_100_P5", "P50C50_100_P100")], TEAL),
+        ("Q_sens P80C40_100 (burst)", *q_map[("P80C40_100|burst|p99_vs_P80C40_100_P5", "P80C40_100_P100")], TEAL),
+        ("Q_sens P50C51_50 (burst)", *q_map[("P50C51_50|burst|p99_vs_P50C51_50_P5", "P50C51_50_P100")], BLUE),
+        ("Q_sens P60C51_100 (burst)", *q_map[("P60C51_100|burst|p99_vs_P60C51_100_P5", "P60C51_100_P100")], TEAL),
+        ("B_mix http_mem (burst)", *b_map[("http_mem|burst|p99_vs_H5", "H100")], NAVY),
+        ("B_mix redis_mix (burst)", *b_map[("redis_mix|burst|p99_vs_H5", "H100")], NAVY),
+        ("B_mix http_mem (closed)", *b_map[("http_mem|closed|p99_vs_H5", "H100")], VERMILION),
+        ("Q_sens P50C50_100 (closed)", *q_map[("P50C50_100|closed|p99_vs_P50C50_100_P5", "P50C50_100_P100")], VERMILION),
+        ("Q_sens P80C40_100 (closed)", *q_map[("P80C40_100|closed|p99_vs_P80C40_100_P5", "P80C40_100_P100")], VERMILION),
+    ]
+    yd = np.arange(len(d_rows))
+    ax_d.axvline(1.0, color="#233240", ls="--", lw=0.95)
+    for y, (_, est, lo, hi, col) in zip(yd, d_rows):
+        ax_d.errorbar(est, y, xerr=[[max(0.0, est - lo)], [max(0.0, hi - est)]],
+                      fmt="o", color=col, ms=4.2, lw=1.35, capsize=2.4, zorder=4)
+        if est < 1.0:
+            ax_d.text(lo * 0.90, y, f"{est:.3f}×", va="center", ha="right", fontsize=6.4, fontweight="bold", color=col)
+        else:
+            ax_d.text(hi * 1.08, y, f"{est:.3f}×", va="center", ha="left", fontsize=6.4, fontweight="bold", color=col)
+    ax_d.axhline(5.5, color=LIGHT, lw=0.8)
+    ax_d.set_xscale("log")
+    ax_d.set_xlim(0.18, 13.0)
+    ax_d.set_xticks([0.25, 0.5, 1.0, 2.0, 5.0, 8.0])
+    ax_d.set_xticklabels(["0.25×", "0.5×", "1.0×", "2.0×", "5.0×", "8.0×"])
+    ax_d.set_yticks(yd)
+    ax_d.set_yticklabels([r[0] for r in d_rows], fontsize=6.5)
+    ax_d.invert_yaxis()
+    ax_d.set_xlabel("Paired P100 / P5 p99 ratio (< 1 favors 100 ms)")
+    ax_d.grid(axis="x", alpha=0.22)
+    ax_d.set_title("(d) Tracks Q_sens & B_mix: quota & workload scope", loc="left")
+
+    save_fig(fig, "fig_r13_mechanisms")
+
+
+# ---------------------------------------------------------------------------
+# Figure 9: Round 13 Live C_live_rate 45s Trajectory & Joint Operating Gains
+# ---------------------------------------------------------------------------
+def make_fig9_r13_live_control() -> None:
+    r13 = json.loads((V12_DATA / "r13_derived.json").read_text(encoding="utf-8"))
+    cl = r13["c_live_rate"]["LEC-069"]
+    traj = cl["burst_window_traj_q99_ms"]
+    cmap = {(r["scope"], r["arm"]): (float(r["ratio"]), float(r["lo"]), float(r["hi"])) for r in cl["contrasts"]}
+
+    fig, (ax_a, ax_b) = plt.subplots(
+        1, 2, figsize=(7.05, 2.95), layout="constrained",
+        gridspec_kw={"width_ratios": [1.18, 0.96]},
+    )
+
+    t_win = np.arange(len(traj["H5"])) * 0.4 + 0.2
+    ax_a.axvspan(0.0, 1.6, color=AMBER, alpha=0.14)
+    ax_a.axhline(45.0, color=VERMILION, ls=":", lw=0.95)
+    ax_a.plot(t_win, traj["H5"], color=SLATE, ls=":", lw=1.25, label="Fixed H5 (99.0 ms w>=5)")
+    ax_a.plot(t_win, traj["APC_400ms"], color=VERMILION, lw=1.35, alpha=0.85, label="Live APC_400ms (88 RB, 19.6% H100)")
+    ax_a.plot(t_win, traj["APC_rate_1w"], color=BLUE, lw=1.55, label="Live APC_rate_1w (1 RB, 98.6% H100)")
+    ax_a.plot(t_win, traj["APC_rate_2w"], color=TEAL, lw=1.65, label="Live APC_rate_2w (0 RB, 97.3% H100)")
+    ax_a.plot(t_win, traj["H100"], color=NAVY, ls="--", lw=1.25, label="Fixed H100 (77.6 ms w>=5)")
+
+    ax_a.annotate("Closed$\\to$burst\nseam (w1–w2:\n423–459 ms)", xy=(0.8, 185), xytext=(4.8, 168),
+                  fontsize=6.3, color=AMBER, fontweight="bold", va="center",
+                  arrowprops=dict(arrowstyle="->", color=AMBER, lw=0.8))
+    ax_a.text(24.0, 46.5, "Static q99<45 ms aliasing threshold", ha="center", fontsize=6.2, color=VERMILION, fontweight="bold")
+    ax_a.set_xlim(0.0, 45.0)
+    ax_a.set_ylim(38, 210)
+    ax_a.set_xlabel("Live 45 s burst stage elapsed time (s; 400 ms windows)")
+    ax_a.set_ylabel("Median 400 ms window q99 (ms)")
+    ax_a.grid(alpha=0.22)
+    ax_a.legend(frameon=False, loc="upper right", fontsize=6.1, handlelength=1.45)
+    ax_a.set_title("(a) Live C_live_rate burst window trajectory (LEC-069)", loc="left")
+
+    policies = [
+        ("Fixed H100", "H100", NAVY),
+        ("Live APC_400ms", "APC_400ms", VERMILION),
+        ("Live APC_rate_1w", "APC_rate_1w", BLUE),
+        ("Live APC_rate_2w", "APC_rate_2w", TEAL),
+    ]
+    y_rows = []
+    for lbl, arm, col in policies:
+        b_st = cmap[("periodic_200ms|burst|steady_p99_vs_H5", arm)]
+        c_st = cmap[("periodic_200ms|closed|steady_p99_vs_H5", arm)]
+        both_st = cmap[("periodic_200ms|both_steady|p99_vs_H5", arm)]
+        y_rows.append((lbl, b_st, c_st, both_st, col))
+
+    ax_b.axvline(1.0, color="#233240", ls="--", lw=1.0)
+    y_base = np.arange(len(y_rows))
+    for i, (lbl, b_st, c_st, both_st, col) in enumerate(y_rows):
+        for off, (est, lo, hi), mk, m_lbl in [
+            (-0.22, b_st, "^", "Steady burst" if i == 0 else None),
+            (0.00, both_st, "o", "Steady both" if i == 0 else None),
+            (+0.22, c_st, "s", "Steady closed" if i == 0 else None),
+        ]:
+            ax_b.errorbar(est, i + off, xerr=[[est - lo], [hi - est]], fmt=mk,
+                          color=col if off != 0.22 else SLATE, ms=4.5, lw=1.35, capsize=2.3,
+                          label=m_lbl, zorder=4)
+        ax_b.text(both_st[2] + 0.08, i, f"both: {both_st[0]:.3f}×", va="center", ha="left",
+                  fontsize=6.5, fontweight="bold", color=col)
+    ax_b.set_xscale("log")
+    ax_b.set_xlim(0.45, 7.2)
+    ax_b.set_xticks([0.5, 0.7, 1.0, 2.0, 4.0, 6.0])
+    ax_b.set_xticklabels(["0.5×", "0.7×", "1.0×", "2.0×", "4.0×", "6.0×"])
+    ax_b.set_yticks(y_base)
+    ax_b.set_yticklabels([r[0] for r in y_rows], fontsize=7.0)
+    ax_b.invert_yaxis()
+    ax_b.set_xlabel("Live steady p99 ratio vs. H5 (< 1 improves over H5)")
+    ax_b.grid(axis="x", alpha=0.22)
+    ax_b.legend(frameon=False, loc="lower right", fontsize=6.2)
+    ax_b.set_title("(b) Joint steady burst & closed contrast (D=45 s)", loc="left")
+
+    save_fig(fig, "fig_r13_live_control")
+
+
+# ---------------------------------------------------------------------------
+# Graphical Abstract (for Journal of Systems Architecture Elsevier upload)
+# ---------------------------------------------------------------------------
+def make_graphical_abstract() -> None:
+    fig, ax = plt.subplots(figsize=(8.8, 3.6), layout="constrained")
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 42)
+    ax.axis("off")
+
+    from matplotlib.patches import FancyBboxPatch
+
+    def box(x, y, w, h, fc, ec, title, body, title_col=NAVY):
+        p = FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.6,rounding_size=1.4",
+                           facecolor=fc, edgecolor=ec, linewidth=1.2)
+        ax.add_patch(p)
+        ax.text(x + w / 2, y + h - 2.3, title, ha="center", va="top", fontsize=9.0, fontweight="bold", color=title_col)
+        ax.text(x + w / 2, y + h - 5.8, body, ha="center", va="top", fontsize=7.4, color="#1a2530", linespacing=1.35)
+
+    ax.text(50, 40.5, "Hierarchical Linux cgroup v2 Quota Periods: Workload-Dependent Tail Inversion & Control Boundaries",
+            ha="center", va="top", fontsize=10.2, fontweight="bold", color=NAVY)
+    ax.text(50, 38.0, "Capacity invariant: min($\\rho_p, \\rho_c$) across Linux 6.1 CFS (aarch64/x86_64) & 6.12/6.18 EEVDF | >219M analyzed requests",
+            ha="center", va="top", fontsize=7.8, color=SLATE)
+
+    box(1.5, 4.0, 29.0, 31.0, "#f4f7f9", "#8ea2b0",
+        "1. Period-Coupled Constraints",
+        "Same utilization, different $P_c$:\n5 ms vs. 25 ms vs. 50/100 ms\n\n"
+        "• Kernel burst ceiling (Prop. 3):\n  6.1 & 6.12 enforce burst ≤ $Q_c$\n  atomically ($Q+1$ returns EINVAL)\n  → 5 ms caps burst bank at 2.55 ms\n\n"
+        "• Sub-period slicing (Prop. 2):\n  Impulses $W > Q_c$ fragment\n  across stalls (MAE = 2.52 ms)",
+        NAVY)
+
+    box(35.0, 4.0, 30.0, 31.0, "#fff8f6", "#d68a6c",
+        "2. Workload Tail Inversion",
+        "5 ms vs. 50/100 ms p99 flips:\n\n"
+        "(+) Compute & saturated closed ($c \\geq 16$):\n    5 ms eliminates >35 ms stalls\n    and cuts closed p99 by 46–73%\n\n"
+        "(–) Open bursts (Lua, SORT, HTTP):\n    5 ms degrades p99 +33–106%\n    Poisson stays neutral ($I = 1.439$)\n\n"
+        "(!) Shared parent sibling (H_sib):\n    100 ms sibling inflates A5 6.30×",
+        VERMILION)
+
+    box(69.5, 4.0, 29.0, 31.0, "#f2faf8", "#5ea89b",
+        "3. Sub-Second Live Control",
+        "Decouple mode from static q99:\n\n"
+        "• Live APC_400ms (q99 < 45 ms):\n  88 burst rollbacks (1.136×)\n\n"
+        "• Live APC_rate_1w (0.4 s) & 2w (0.8 s):\n  20 ms slot occupancy (0.30 vs 1.00)\n  → 0–1 rollbacks, ~98% H100 lock\n  → 0.743× steady burst, 0.943× joint\n\n"
+        "Scope: pinned single-thread hosts\n(virtualized cloud; bare-metal open)",
+        TEAL)
+
+    for x0, x1 in [(31.1, 34.4), (65.6, 68.9)]:
+        ax.annotate("", xy=(x1, 19.5), xytext=(x0, 19.5),
+                    arrowprops=dict(arrowstyle="-|>,head_width=0.6,head_length=0.8", color=NAVY, lw=1.6))
+
+    save_fig(fig, "graphical_abstract")
+
+
 if __name__ == "__main__":
     make_fig1()
     make_fig2()
@@ -744,4 +999,8 @@ if __name__ == "__main__":
     make_fig5()
     make_fig6()
     make_fig7()
+    make_fig8_r13_mechanisms()
+    make_fig9_r13_live_control()
+    make_graphical_abstract()
+
 

@@ -131,6 +131,39 @@ def main() -> None:
         "notes": f"120 micro1 runs across 3 ISAs/kernels + formal app traces ({', '.join(node_notes)}); LEC-039 preflight SKIP preserved.",
     })
 
+    # 7. Round 13 reviewer remediation & live rate control (4 nodes)
+    r13 = ROOT / "data" / "round13_results"
+    r13_total_app = 0
+    r13_micro_runs = 0
+    r13_notes = []
+    for node in ["LEC-069", "LEC-058", "LEC-018", "LEC-039"]:
+        nd = r13 / node
+        if not nd.exists():
+            continue
+        mcsv = nd / "micro1_runs.csv"
+        if mcsv.exists():
+            r13_micro_runs += len(list(csv.DictReader(mcsv.open(encoding="utf-8"))))
+        kcsv = nd / "tracks" / "K_burst" / "k_burst_runs.csv"
+        if kcsv.exists():
+            r13_micro_runs += len(list(csv.DictReader(kcsv.open(encoding="utf-8"))))
+        node_n = 0
+        for scsv in sorted((nd / "tracks").glob("*/stages.csv")) if (nd / "tracks").exists() else []:
+            srows = list(csv.DictReader(scsv.open(encoding="utf-8")))
+            node_n += sum(int(x["n"]) for x in srows)
+        r13_total_app += node_n
+        r13_notes.append(f"{node}={node_n:,}")
+    if r13_total_app or r13_micro_runs:
+        rows.append({
+            "round": "R13",
+            "category": "burst_matrix_model_qsib_bmix_cliverate",
+            "runs": r13_micro_runs,
+            "generated_requests": r13_total_app,
+            "warmup_or_pilot_excluded": 0,
+            "protocol_bug_excluded": 0,
+            "formally_analyzed_requests": r13_total_app,
+            "notes": f"{r13_micro_runs} micro1+K_burst runs across 4 nodes + formal app traces ({', '.join(r13_notes)}); Order-A/B/C burst matrix & M_model impulse checks included.",
+        })
+
     totals = {
         "total_runs_or_stage_units": sum(r["runs"] for r in rows),
         "total_generated_requests_accounted": sum(r["generated_requests"] for r in rows),

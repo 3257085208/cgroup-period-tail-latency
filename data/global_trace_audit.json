@@ -1,8 +1,8 @@
 {
-  "total_runs_or_stage_units": 1633,
-  "total_generated_requests_accounted": 184980168,
+  "total_runs_or_stage_units": 1817,
+  "total_generated_requests_accounted": 223202506,
   "total_warmup_or_pilot_excluded": 3397462,
-  "total_formally_analyzed_requests": 181582706,
+  "total_formally_analyzed_requests": 219805044,
   "rounds": [
     {
       "round": "R5-R6 (incl. cpu sweeps)",
@@ -63,6 +63,16 @@
       "protocol_bug_excluded": 0,
       "formally_analyzed_requests": 37993266,
       "notes": "120 micro1 runs across 3 ISAs/kernels + formal app traces (LEC-069=27,263,470, LEC-058=10,729,796, LEC-018=0); LEC-039 preflight SKIP preserved."
+    },
+    {
+      "round": "R13",
+      "category": "burst_matrix_model_qsib_bmix_cliverate",
+      "runs": 184,
+      "generated_requests": 38222338,
+      "warmup_or_pilot_excluded": 0,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 38222338,
+      "notes": "184 micro1+K_burst runs across 4 nodes + formal app traces (LEC-069=27,875,423, LEC-058=10,346,915, LEC-018=0, LEC-039=0); Order-A/B/C burst matrix & M_model impulse checks included."
     }
   ]
 }

@@ -1,0 +1,4639 @@
+{
+  "utc": "2026-12-16T18:11:44Z",
+  "node": "iZwz9a7qbq8w6z0cj035o1Z",
+  "arch": "x86_64",
+  "cpus": 2,
+  "kernel": "6.12.105+deb13-amd64",
+  "host_telemetry": {
+    "cpu_model": "Intel(R) Xeon(R) Platinum",
+    "cpu_mhz": 2500.0,
+    "cpufreq_governor": null,
+    "numa_nodes": 1,
+    "virtualization": "kvm",
+    "scheduler_family": "EEVDF",
+    "kernel_version_full": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.105-1 (2026-08-24)",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                4\nBogoMIPS:                                5000.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               32 KiB (1 instance)\nL1i cache:                               32 KiB (1 instance)\nL2 cache:                                1 MiB (1 instance)\nL3 cache:                                33 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Unknown: Dependent on hypervisor status\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected"
+  },
+  "python": "3.13.5",
+  "redis": "Redis server v=8.0.2 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=b843bbd074c0e1da",
+  "kit": {
+    "verified_files": 13,
+    "kit_sha256": "ba99353916c0b6d7579e05948e39c20d680ad98789c6ea6cef2a013ea46e4a6d"
+  },
+  "suite": "app13",
+  "profile": "core",
+  "tracks": [
+    "K_burst",
+    "M_model",
+    "Q_sens",
+    "H_sib",
+    "B_mix"
+  ],
+  "trace_mode": "audit",
+  "calibration": {
+    "redis_lua": {
+      "us_per_req": 87.98
+    },
+    "redis_sort": {
+      "target_us": 87.98,
+      "calibrated_sort_n": 384,
+      "calibrated_us_per_req": 98.88,
+      "sweep": [
+        {
+          "sort_n": 128,
+          "us_per_req": 30.78
+        },
+        {
+          "sort_n": 192,
+          "us_per_req": 50.39
+        },
+        {
+          "sort_n": 256,
+          "us_per_req": 65.05
+        },
+        {
+          "sort_n": 384,
+          "us_per_req": 98.88
+        },
+        {
+          "sort_n": 512,
+          "us_per_req": 126.97
+        }
+      ]
+    },
+    "redis_mix": {
+      "target_us": 87.98,
+      "calibrated_mix_k": 16,
+      "calibrated_us_per_req": 70.92,
+      "sweep": [
+        {
+          "mix_k": 16,
+          "us_per_req": 70.92
+        },
+        {
+          "mix_k": 32,
+          "us_per_req": 131.53
+        }
+      ]
+    },
+    "http_c": {
+      "target_us": 87.98,
+      "calibrated_rounds": 226,
+      "calibrated_us_per_req": 87.81
+    },
+    "http_mem": {
+      "target_us": 87.98,
+      "mem_kb": 4096,
+      "calibrated_rounds": 75,
+      "calibrated_touches": 1177,
+      "calibrated_us_per_req": 44.7,
+      "unthrottled_burst_disp_p99_ms": 0.9294
+    }
+  },
+  "burst_matrix": {
+    "kernel_release": "6.12.105+deb13-amd64",
+    "kernel_version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.105-1 (2026-08-24)",
+    "order_a_tests": [
+      {
+        "label": "eq_quota",
+        "cpu_max": "5000 10000",
+        "write_burst": 5000,
+        "status": "accepted",
+        "readback_burst": "5000",
+        "error": ""
+      },
+      {
+        "label": "quota_plus_1",
+        "cpu_max": "5000 10000",
+        "write_burst": 5001,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      },
+      {
+        "label": "eq_period",
+        "cpu_max": "5000 10000",
+        "write_burst": 10000,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      }
+    ],
+    "order_b_shrink_test": {
+      "initial_cpu_max": "25000 50000",
+      "initial_burst": 25000,
+      "shrink_target": "5000 10000",
+      "status": "errno_22",
+      "readback_cpu_max": "25000 50000",
+      "readback_burst": "25000",
+      "error": "[Errno 22] Invalid argument"
+    },
+    "runtime_effective_probe": {
+      "baseline_b0": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 103708008,
+          "cpu_ns": 50613879,
+          "first_stall_rel_ns": 6963246,
+          "first_stall_cpu_ns": 3277047,
+          "first_stall_gap_ns": 1740867,
+          "max_gap_ms": 5.7535,
+          "sink": 3721964664954189525
+        },
+        "cg_delta": {
+          "usage_usec": 69133,
+          "nr_periods": 47,
+          "nr_throttled": 18,
+          "throttled_usec": 53049,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      "burst_bq": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 101351438,
+          "cpu_ns": 53766834,
+          "first_stall_rel_ns": 10592191,
+          "first_stall_cpu_ns": 10607576,
+          "first_stall_gap_ns": 5755204,
+          "max_gap_ms": 6.758,
+          "sink": 2133342735940531762
+        },
+        "cg_delta": {
+          "usage_usec": 72629,
+          "nr_periods": 48,
+          "nr_throttled": 16,
+          "throttled_usec": 47538,
+          "nr_bursts": 3,
+          "burst_usec": 7550
+        }
+      }
+    },
+    "supported": true
+  },
+  "plan": {
+    "micro1": [
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 0,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 402852854
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 1,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 848155989
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 2,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 906453290
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 3,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 517535426
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 4,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 971460810
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 5,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 973343973
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 6,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 363405808
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 7,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 438365855
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 0,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 343169684
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 1,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 148004783
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 2,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 596219297
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 3,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1070491191
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 4,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 354997182
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 5,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 987493193
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 6,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 626308052
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 7,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 401786399
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 0,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 238705963
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 1,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 213763143
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 2,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 486073877
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 3,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 624214433
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 4,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1016327677
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 5,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1009418981
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 6,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 315899849
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 7,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 939358944
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 0,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 836060427
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 1,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 309631566
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 2,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 825637697
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 3,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 690857223
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 4,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 969673270
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 5,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1033420019
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 6,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 226103387
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 7,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 694817753
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 0,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 357868434
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 1,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1047956129
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 2,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 680929823
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 3,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 339033680
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 4,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 219266163
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 5,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 40814434
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 6,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 192868037
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 7,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 499199715
+      }
+    ],
+    "tracks": {
+      "K_burst": [
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 1,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 2,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 3,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 1,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 2,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 3,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 1,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 2,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 3,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 0,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 1,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 2,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 3,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        }
+      ],
+      "M_model": [
+        {
+          "track": "M_model",
+          "block": 0,
+          "impulses": [
+            [
+              100000,
+              10000,
+              0.0
+            ],
+            [
+              25000,
+              10000,
+              0.5
+            ],
+            [
+              25000,
+              20000,
+              0.0
+            ],
+            [
+              10000,
+              35000,
+              0.5
+            ],
+            [
+              10000,
+              20000,
+              0.5
+            ],
+            [
+              100000,
+              20000,
+              0.5
+            ],
+            [
+              5000,
+              20000,
+              0.5
+            ],
+            [
+              5000,
+              20000,
+              0.0
+            ],
+            [
+              100000,
+              20000,
+              0.0
+            ],
+            [
+              25000,
+              20000,
+              0.5
+            ],
+            [
+              50000,
+              35000,
+              0.0
+            ],
+            [
+              50000,
+              10000,
+              0.0
+            ],
+            [
+              5000,
+              10000,
+              0.0
+            ],
+            [
+              50000,
+              35000,
+              0.5
+            ],
+            [
+              5000,
+              10000,
+              0.5
+            ],
+            [
+              50000,
+              10000,
+              0.5
+            ],
+            [
+              25000,
+              35000,
+              0.0
+            ],
+            [
+              100000,
+              10000,
+              0.5
+            ],
+            [
+              25000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              20000,
+              0.5
+            ],
+            [
+              100000,
+              35000,
+              0.0
+            ],
+            [
+              10000,
+              35000,
+              0.0
+            ],
+            [
+              10000,
+              10000,
+              0.5
+            ],
+            [
+              5000,
+              35000,
+              0.0
+            ],
+            [
+              100000,
+              35000,
+              0.5
+            ],
+            [
+              10000,
+              20000,
+              0.0
+            ],
+            [
+              5000,
+              35000,
+              0.5
+            ],
+            [
+              25000,
+              10000,
+              0.0
+            ],
+            [
+              10000,
+              10000,
+              0.0
+            ],
+            [
+              50000,
+              20000,
+              0.0
+            ]
+          ],
+          "wave_arms": [
+            "H25",
+            "H100",
+            "H50",
+            "H5"
+          ],
+          "offset_us": 20078,
+          "jitter_seed": 13,
+          "warm_s": 2,
+          "meas_s": 8
+        },
+        {
+          "track": "M_model",
+          "block": 1,
+          "impulses": [
+            [
+              25000,
+              20000,
+              0.0
+            ],
+            [
+              25000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              35000,
+              0.0
+            ],
+            [
+              25000,
+              35000,
+              0.0
+            ],
+            [
+              10000,
+              10000,
+              0.0
+            ],
+            [
+              25000,
+              10000,
+              0.0
+            ],
+            [
+              100000,
+              20000,
+              0.5
+            ],
+            [
+              50000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              20000,
+              0.5
+            ],
+            [
+              10000,
+              20000,
+              0.5
+            ],
+            [
+              100000,
+              10000,
+              0.5
+            ],
+            [
+              10000,
+              35000,
+              0.0
+            ],
+            [
+              100000,
+              35000,
+              0.0
+            ],
+            [
+              5000,
+              10000,
+              0.5
+            ],
+            [
+              5000,
+              35000,
+              0.0
+            ],
+            [
+              50000,
+              10000,
+              0.5
+            ],
+            [
+              50000,
+              20000,
+              0.0
+            ],
+            [
+              10000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              10000,
+              0.0
+            ],
+            [
+              5000,
+              20000,
+              0.0
+            ],
+            [
+              100000,
+              20000,
+              0.0
+            ],
+            [
+              25000,
+              20000,
+              0.5
+            ],
+            [
+              100000,
+              10000,
+              0.0
+            ],
+            [
+              10000,
+              10000,
+              0.5
+            ],
+            [
+              100000,
+              35000,
+              0.5
+            ],
+            [
+              10000,
+              20000,
+              0.0
+            ],
+            [
+              5000,
+              20000,
+              0.5
+            ],
+            [
+              25000,
+              10000,
+              0.5
+            ],
+            [
+              5000,
+              10000,
+              0.0
+            ],
+            [
+              5000,
+              35000,
+              0.5
+            ]
+          ],
+          "wave_arms": [
+            "H25",
+            "H50",
+            "H100",
+            "H5"
+          ],
+          "offset_us": 45632,
+          "jitter_seed": 990,
+          "warm_s": 2,
+          "meas_s": 8
+        },
+        {
+          "track": "M_model",
+          "block": 2,
+          "impulses": [
+            [
+              25000,
+              35000,
+              0.0
+            ],
+            [
+              100000,
+              20000,
+              0.5
+            ],
+            [
+              5000,
+              35000,
+              0.0
+            ],
+            [
+              10000,
+              35000,
+              0.0
+            ],
+            [
+              100000,
+              35000,
+              0.0
+            ],
+            [
+              10000,
+              10000,
+              0.5
+            ],
+            [
+              5000,
+              20000,
+              0.0
+            ],
+            [
+              5000,
+              10000,
+              0.5
+            ],
+            [
+              50000,
+              20000,
+              0.5
+            ],
+            [
+              25000,
+              10000,
+              0.0
+            ],
+            [
+              25000,
+              20000,
+              0.5
+            ],
+            [
+              10000,
+              20000,
+              0.5
+            ],
+            [
+              50000,
+              10000,
+              0.5
+            ],
+            [
+              5000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              20000,
+              0.0
+            ],
+            [
+              5000,
+              20000,
+              0.5
+            ],
+            [
+              5000,
+              10000,
+              0.0
+            ],
+            [
+              100000,
+              10000,
+              0.5
+            ],
+            [
+              50000,
+              35000,
+              0.0
+            ],
+            [
+              100000,
+              35000,
+              0.5
+            ],
+            [
+              10000,
+              20000,
+              0.0
+            ],
+            [
+              50000,
+              35000,
+              0.5
+            ],
+            [
+              10000,
+              10000,
+              0.0
+            ],
+            [
+              25000,
+              10000,
+              0.5
+            ],
+            [
+              100000,
+              10000,
+              0.0
+            ],
+            [
+              10000,
+              35000,
+              0.5
+            ],
+            [
+              25000,
+              20000,
+              0.0
+            ],
+            [
+              25000,
+              35000,
+              0.5
+            ],
+            [
+              100000,
+              20000,
+              0.0
+            ],
+            [
+              50000,
+              10000,
+              0.0
+            ]
+          ],
+          "wave_arms": [
+            "H5",
+            "H25",
+            "H50",
+            "H100"
+          ],
+          "offset_us": 18778,
+          "jitter_seed": 1967,
+          "warm_s": 2,
+          "meas_s": 8
+        },
+        {
+          "track": "M_model",
+          "block": 3,
+          "impulses": [
+            [
+              10000,
+              10000,
+              0.0
+            ],
+            [
+              100000,
+              20000,
+              0.0
+            ],
+            [
+              10000,
+              35000,
+              0.0
+            ],
+            [
+              50000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              20000,
+              0.0
+            ],
+            [
+              100000,
+              10000,
+              0.0
+            ],
+            [
+              50000,
+              10000,
+              0.5
+            ],
+            [
+              100000,
+              20000,
+              0.5
+            ],
+            [
+              5000,
+              10000,
+              0.5
+            ],
+            [
+              10000,
+              10000,
+              0.5
+            ],
+            [
+              100000,
+              10000,
+              0.5
+            ],
+            [
+              5000,
+              20000,
+              0.0
+            ],
+            [
+              5000,
+              20000,
+              0.5
+            ],
+            [
+              25000,
+              20000,
+              0.5
+            ],
+            [
+              50000,
+              10000,
+              0.0
+            ],
+            [
+              5000,
+              35000,
+              0.0
+            ],
+            [
+              5000,
+              35000,
+              0.5
+            ],
+            [
+              25000,
+              35000,
+              0.5
+            ],
+            [
+              5000,
+              10000,
+              0.0
+            ],
+            [
+              25000,
+              10000,
+              0.5
+            ],
+            [
+              25000,
+              20000,
+              0.0
+            ],
+            [
+              50000,
+              20000,
+              0.5
+            ],
+            [
+              10000,
+              35000,
+              0.5
+            ],
+            [
+              50000,
+              35000,
+              0.0
+            ],
+            [
+              25000,
+              35000,
+              0.0
+            ],
+            [
+              10000,
+              20000,
+              0.5
+            ],
+            [
+              25000,
+              10000,
+              0.0
+            ],
+            [
+              10000,
+              20000,
+              0.0
+            ],
+            [
+              100000,
+              35000,
+              0.5
+            ],
+            [
+              100000,
+              35000,
+              0.0
+            ]
+          ],
+          "wave_arms": [
+            "H50",
+            "H100",
+            "H5",
+            "H25"
+          ],
+          "offset_us": 33164,
+          "jitter_seed": 2944,
+          "warm_s": 2,
+          "meas_s": 8
+        }
+      ],
+      "Q_sens": [
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 0,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 40000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 1,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 2,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2000,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 3,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 4,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 5,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 6,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2500,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 7,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12500,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 8,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 9,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 50000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 10,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 10000,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 0,
+          "order": 11,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 23336,
+          "jitter_seed": 29
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 0,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 1,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 2,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 3,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2000,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 4,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12500,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 5,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 6,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 50000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 7,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 8,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 9,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2500,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 10,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 40000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 1,
+          "order": 11,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 10000,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 98536,
+          "jitter_seed": 1020
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 0,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 1,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 2,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 10000,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 3,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 50000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 4,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 40000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 5,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 6,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 7,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2500,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 8,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 9,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12500,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 10,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 2,
+          "order": 11,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2000,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 42138,
+          "jitter_seed": 2011
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 0,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 1,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 2,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2500,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 3,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 51000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 4,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 10000,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 5,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2000,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 6,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12500,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 7,
+          "tuple_name": "P80C40_100",
+          "arm": "P80C40_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 40000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 80000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 8,
+          "tuple_name": "P50C50_100",
+          "arm": "P50C50_100_P100",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 50000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 50000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 9,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 10,
+          "tuple_name": "P50C51_50",
+          "arm": "P50C51_50_P25",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 12750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 25000,
+            "parent_period": 50000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        },
+        {
+          "track": "Q_sens",
+          "block": 3,
+          "order": 11,
+          "tuple_name": "P60C51_100",
+          "arm": "P60C51_100_P5",
+          "arm_spec": {
+            "hierarchical": true,
+            "child_quota": 2550,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "workload": "redis_lua",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 19593,
+          "jitter_seed": 3002
+        }
+      ],
+      "H_sib": [
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 0,
+          "arm": "A25_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 25000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 1,
+          "arm": "A5_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 2,
+          "arm": "A25_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 3,
+          "arm": "A5_none",
+          "sibling_mode": "none",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 4,
+          "arm": "A100_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 5,
+          "arm": "A25_none",
+          "sibling_mode": "none",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 6,
+          "arm": "A100_none",
+          "sibling_mode": "none",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 7,
+          "arm": "A5_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 5000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 0,
+          "order": 8,
+          "arm": "A100_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 100000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 89278,
+          "jitter_seed": 41
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 0,
+          "arm": "A25_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 25000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 1,
+          "arm": "A100_none",
+          "sibling_mode": "none",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 2,
+          "arm": "A5_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 5000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 3,
+          "arm": "A5_none",
+          "sibling_mode": "none",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 4,
+          "arm": "A5_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 5,
+          "arm": "A100_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 6,
+          "arm": "A100_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 100000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 7,
+          "arm": "A25_none",
+          "sibling_mode": "none",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 1,
+          "order": 8,
+          "arm": "A25_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 56558,
+          "jitter_seed": 1008
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 0,
+          "arm": "A100_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 1,
+          "arm": "A5_none",
+          "sibling_mode": "none",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 2,
+          "arm": "A25_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 3,
+          "arm": "A100_none",
+          "sibling_mode": "none",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 4,
+          "arm": "A25_none",
+          "sibling_mode": "none",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 5,
+          "arm": "A5_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 5000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 6,
+          "arm": "A100_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 100000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 7,
+          "arm": "A25_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 25000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 2,
+          "order": 8,
+          "arm": "A5_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 93815,
+          "jitter_seed": 1975
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 0,
+          "arm": "A100_none",
+          "sibling_mode": "none",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 1,
+          "arm": "A100_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 100000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 2,
+          "arm": "A25_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 3,
+          "arm": "A25_none",
+          "sibling_mode": "none",
+          "period_a_us": 25000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 4,
+          "arm": "A100_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 100000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 5,
+          "arm": "A5_cont_H100",
+          "sibling_mode": "cont_H100",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 6,
+          "arm": "A5_none",
+          "sibling_mode": "none",
+          "period_a_us": 5000,
+          "period_b_us": 100000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 35000,
+            "child_period": 100000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 7,
+          "arm": "A5_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 5000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        },
+        {
+          "track": "H_sib",
+          "block": 3,
+          "order": 8,
+          "arm": "A25_cont_H5",
+          "sibling_mode": "cont_H5",
+          "period_a_us": 25000,
+          "period_b_us": 5000,
+          "spec_a": {
+            "hierarchical": true,
+            "child_quota": 8750,
+            "child_period": 25000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "spec_b": {
+            "hierarchical": true,
+            "child_quota": 1750,
+            "child_period": 5000,
+            "child_burst": 0,
+            "parent_quota": 60000,
+            "parent_period": 100000,
+            "parent_burst": 0,
+            "controller": null
+          },
+          "parent_quota_us": 60000,
+          "parent_period_us": 100000,
+          "workload": "redis_lua",
+          "warm_burst_s": 2,
+          "burst_s": 10,
+          "warm_closed_s": 2,
+          "closed_s": 8,
+          "offset_us": 4498,
+          "jitter_seed": 2942
+        }
+      ],
+      "B_mix": [
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 0,
+          "workload": "redis_mix",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 1,
+          "workload": "redis_mix",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 2,
+          "workload": "http_mem",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 3,
+          "workload": "http_mem",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 4,
+          "workload": "http_mem",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 5,
+          "workload": "redis_mix",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 6,
+          "workload": "http_mem",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 0,
+          "order": 7,
+          "workload": "redis_mix",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 49432,
+          "jitter_seed": 7
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 0,
+          "workload": "http_mem",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 1,
+          "workload": "redis_mix",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 2,
+          "workload": "redis_mix",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 3,
+          "workload": "http_mem",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 4,
+          "workload": "http_mem",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 5,
+          "workload": "redis_mix",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 6,
+          "workload": "redis_mix",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 1,
+          "order": 7,
+          "workload": "http_mem",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95593,
+          "jitter_seed": 960
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 0,
+          "workload": "http_mem",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 1,
+          "workload": "http_mem",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 2,
+          "workload": "redis_mix",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 3,
+          "workload": "redis_mix",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 4,
+          "workload": "http_mem",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 5,
+          "workload": "http_mem",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 6,
+          "workload": "redis_mix",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 2,
+          "order": 7,
+          "workload": "redis_mix",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 22919,
+          "jitter_seed": 1913
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 0,
+          "workload": "http_mem",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 1,
+          "workload": "redis_mix",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 2,
+          "workload": "redis_mix",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 3,
+          "workload": "http_mem",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 4,
+          "workload": "http_mem",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 5,
+          "workload": "redis_mix",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 6,
+          "workload": "redis_mix",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 3,
+          "order": 7,
+          "workload": "http_mem",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 5914,
+          "jitter_seed": 2866
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 0,
+          "workload": "redis_mix",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 1,
+          "workload": "http_mem",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 2,
+          "workload": "redis_mix",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 3,
+          "workload": "http_mem",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 4,
+          "workload": "http_mem",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 5,
+          "workload": "redis_mix",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 6,
+          "workload": "http_mem",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 4,
+          "order": 7,
+          "workload": "redis_mix",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 25487,
+          "jitter_seed": 3819
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 0,
+          "workload": "http_mem",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 1,
+          "workload": "redis_mix",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 2,
+          "workload": "http_mem",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 3,
+          "workload": "redis_mix",
+          "arm": "H100",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 4,
+          "workload": "http_mem",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 5,
+          "workload": "http_mem",
+          "arm": "H50",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 6,
+          "workload": "redis_mix",
+          "arm": "H5",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        },
+        {
+          "track": "B_mix",
+          "block": 5,
+          "order": 7,
+          "workload": "redis_mix",
+          "arm": "H25_Bpc",
+          "arrival": "periodic_200ms",
+          "warm_burst_s": 3,
+          "burst_s": 12,
+          "warm_closed_s": 2,
+          "closed_s": 10,
+          "offset_us": 95958,
+          "jitter_seed": 4772
+        }
+      ]
+    }
+  }
+}

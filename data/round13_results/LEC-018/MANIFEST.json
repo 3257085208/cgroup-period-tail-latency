@@ -1,0 +1,41 @@
+{
+  "node": "localhost",
+  "archives": [
+    {
+      "file": "REPORT.md",
+      "bytes": 1849,
+      "sha256": "b59323b08ecca704cf3dc449b853618e128fe96afaf50be6d48fdf09babfcb9c"
+    },
+    {
+      "file": "comparison.csv",
+      "bytes": 413,
+      "sha256": "3bf166cb47bfa44ba1769aaa7578319366e87248a3d932edcd15b77b01d16b1e"
+    },
+    {
+      "file": "freeze.json",
+      "bytes": 16745,
+      "sha256": "7dfd57edfc5c9c3e6c66e8b04a5073a76a1a7d2046c40221b465a366bc6a932c"
+    },
+    {
+      "file": "preflight.json",
+      "bytes": 5777,
+      "sha256": "2f350a57da6b7d7e71e213776afd6abe38ca16a159ce48af555c4553048fd29e"
+    },
+    {
+      "file": "round13_localhost_meta.zip",
+      "bytes": 11079,
+      "sha256": "121c47deac13f3998cd7968582f6d7bdad7fd74d8b44e6ebde8102e43e3f1735"
+    },
+    {
+      "file": "round13_localhost_part01.zip",
+      "bytes": 245836,
+      "sha256": "a25e99bd621df63d7ce780faac40847bb24e5c4bba9a2c2bb35b2fb147a5cf22"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 4662,
+      "sha256": "da5242b7063f9fd89c9b21d042ccbdd0905c7ea8fe4a17739a4573fd1130617b"
+    }
+  ],
+  "max_archive_bytes": 245836
+}

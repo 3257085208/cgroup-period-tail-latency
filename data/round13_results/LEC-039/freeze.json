@@ -1,0 +1,664 @@
+{
+  "utc": "2026-12-16T18:11:08Z",
+  "node": "localhost",
+  "arch": "x86_64",
+  "cpus": 1,
+  "kernel": "6.1.0-50-cloud-amd64",
+  "host_telemetry": {
+    "cpu_model": "QEMU Virtual CPU version 2.5+",
+    "cpu_mhz": 2099.998,
+    "cpufreq_governor": null,
+    "numa_nodes": 1,
+    "virtualization": "kvm",
+    "scheduler_family": "CFS",
+    "kernel_version_full": "#1 SMP PREEMPT_DYNAMIC Debian 6.1.176-1 (2026-07-02)",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           40 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  1\nOn-line CPU(s) list:                     0\nVendor ID:                               GenuineIntel\nBIOS Vendor ID:                          QEMU\nModel name:                              QEMU Virtual CPU version 2.5+\nBIOS Model name:                         pc-i440fx-11.0  CPU @ 2.0GHz\nBIOS CPU family:                         1\nCPU family:                              15\nModel:                                   107\nThread(s) per core:                      1\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4199.99\nFlags:                                   fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 syscall nx lm constant_tsc nopl xtopology cpuid tsc_known_freq pni ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes hypervisor lahf_lm cpuid_fault pti\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               32 KiB (1 instance)\nL1i cache:                               32 KiB (1 instance)\nL2 cache:                                4 MiB (1 instance)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Unknown: No mitigations\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected"
+  },
+  "python": "3.11.2",
+  "redis": null,
+  "kit": {
+    "verified_files": 13,
+    "kit_sha256": "ba99353916c0b6d7579e05948e39c20d680ad98789c6ea6cef2a013ea46e4a6d"
+  },
+  "suite": "micro13",
+  "profile": "micro13",
+  "tracks": [
+    "K_burst"
+  ],
+  "trace_mode": "audit",
+  "calibration": {},
+  "burst_matrix": {
+    "kernel_release": "6.1.0-50-cloud-amd64",
+    "kernel_version": "#1 SMP PREEMPT_DYNAMIC Debian 6.1.176-1 (2026-07-02)",
+    "order_a_tests": [
+      {
+        "label": "eq_quota",
+        "cpu_max": "5000 10000",
+        "write_burst": 5000,
+        "status": "accepted",
+        "readback_burst": "5000",
+        "error": ""
+      },
+      {
+        "label": "quota_plus_1",
+        "cpu_max": "5000 10000",
+        "write_burst": 5001,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      },
+      {
+        "label": "eq_period",
+        "cpu_max": "5000 10000",
+        "write_burst": 10000,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      }
+    ],
+    "order_b_shrink_test": {
+      "initial_cpu_max": "25000 50000",
+      "initial_burst": 25000,
+      "shrink_target": "5000 10000",
+      "status": "errno_22",
+      "readback_cpu_max": "25000 50000",
+      "readback_burst": "25000",
+      "error": "[Errno 22] Invalid argument"
+    },
+    "runtime_effective_probe": {
+      "baseline_b0": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 100001648,
+          "cpu_ns": 50111191,
+          "first_stall_rel_ns": 6527893,
+          "first_stall_cpu_ns": 3990805,
+          "first_stall_gap_ns": 1095041,
+          "max_gap_ms": 7.0971,
+          "sink": 7716377873442121229
+        },
+        "cg_delta": {
+          "usage_usec": 71923,
+          "nr_periods": 50,
+          "nr_throttled": 17,
+          "throttled_usec": 51766,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      "burst_bq": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 101827553,
+          "cpu_ns": 53680716,
+          "first_stall_rel_ns": 7534249,
+          "first_stall_cpu_ns": 7563450,
+          "first_stall_gap_ns": 4261061,
+          "max_gap_ms": 8.0604,
+          "sink": 17789292149082145595
+        },
+        "cg_delta": {
+          "usage_usec": 74943,
+          "nr_periods": 49,
+          "nr_throttled": 7,
+          "throttled_usec": 24303,
+          "nr_bursts": 5,
+          "burst_usec": 12459
+        }
+      }
+    },
+    "supported": true
+  },
+  "plan": {
+    "micro1": [
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 0,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 402852854
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 1,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 848155989
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 2,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 906453290
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 3,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 517535426
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 4,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 971460810
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 5,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 973343973
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 6,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 363405808
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 7,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 438365855
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 0,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 343169684
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 1,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 148004783
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 2,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 596219297
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 3,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1070491191
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 4,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 354997182
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 5,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 987493193
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 6,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 626308052
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 7,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 401786399
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 0,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 238705963
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 1,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 213763143
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 2,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 486073877
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 3,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 624214433
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 4,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1016327677
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 5,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1009418981
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 6,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 315899849
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 7,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 939358944
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 0,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 836060427
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 1,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 309631566
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 2,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 825637697
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 3,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 690857223
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 4,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 969673270
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 5,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1033420019
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 6,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 226103387
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 7,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 694817753
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 0,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 357868434
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 1,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1047956129
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 2,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 680929823
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 3,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 339033680
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 4,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 219266163
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 5,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 40814434
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 6,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 192868037
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 7,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 499199715
+      }
+    ],
+    "tracks": {
+      "K_burst": [
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 1,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 2,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 3,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 1,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 2,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 3,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 1,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 2,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 3,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 0,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 1,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 2,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 3,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        }
+      ]
+    }
+  }
+}

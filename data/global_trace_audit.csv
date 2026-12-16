@@ -5,3 +5,4 @@ R9,phase_drift_schedules,120,14760000,360000,0,14400000,120 formal alternating/f
 R10,hierarchy_controls_get_nginx,400,45264086,1237066,0,44027020,"400 formal runs (19.8M burst, 17.03M closed, 3.6M GET, 3.6M nginx) + 6 pilot + 4 preflight runs excluded."
 R11,C0_5s_adaptive_control,60,62135742,0,0,62135742,"60 runs, 240 formal 60s stages (2,880 monitoring windows, 480 APC windows; pre-stage pilot excluded)."
 R12,cross_isa_burst_sort_http_cfast,120,37993266,0,0,37993266,"120 micro1 runs across 3 ISAs/kernels + formal app traces (LEC-069=27,263,470, LEC-058=10,729,796, LEC-018=0); LEC-039 preflight SKIP preserved."
+R13,burst_matrix_model_qsib_bmix_cliverate,184,38222338,0,0,38222338,"184 micro1+K_burst runs across 4 nodes + formal app traces (LEC-069=27,875,423, LEC-058=10,346,915, LEC-018=0, LEC-039=0); Order-A/B/C burst matrix & M_model impulse checks included."

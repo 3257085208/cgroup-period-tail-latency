@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="633.35952pt" height="258.95952pt" viewBox="0 0 633.35952 258.95952" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-16T23:17:47.549804</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 258.95952 
+L 633.35952 258.95952 
+L 633.35952 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 17.314789 235.582416 
+L 189.277057 235.582416 
+Q 198.063451 235.582416 198.063451 227.142432 
+L 198.063451 49.902768 
+Q 198.063451 41.462784 189.277057 41.462784 
+L 17.314789 41.462784 
+Q 8.528396 41.462784 8.528396 49.902768 
+L 8.528396 227.142432 
+Q 8.528396 235.582416 17.314789 235.582416 
+z
+" clip-path="url(#pa05f33e6de)" style="fill: #f4f7f9; stroke: #8ea2b0; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 227.560628 235.582416 
+L 405.798892 235.582416 
+Q 414.585285 235.582416 414.585285 227.142432 
+L 414.585285 49.902768 
+Q 414.585285 41.462784 405.798892 41.462784 
+L 227.560628 41.462784 
+Q 218.774235 41.462784 218.774235 49.902768 
+L 218.774235 227.142432 
+Q 218.774235 235.582416 227.560628 235.582416 
+z
+" clip-path="url(#pa05f33e6de)" style="fill: #fff8f6; stroke: #d68a6c; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 444.082463 235.582416 
+L 616.044731 235.582416 
+Q 624.831124 235.582416 624.831124 227.142432 
+L 624.831124 49.902768 
+Q 624.831124 41.462784 616.044731 41.462784 
+L 444.082463 41.462784 
+Q 435.296069 41.462784 435.296069 49.902768 
+L 435.296069 227.142432 
+Q 435.296069 235.582416 444.082463 235.582416 
+z
+" clip-path="url(#pa05f33e6de)" style="fill: #f2faf8; stroke: #5ea89b; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #1b3a57; font: 700 10.2px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="316.67976" y="19.314652" transform="rotate(-0 316.67976 19.314652)">Hierarchical Linux cgroup v2 Quota Periods: Workload-Dependent Tail Inversion &amp; Control Boundaries</text>
+   </g>
+   <g id="text_2">
+    <!-- Capacity invariant: min($\rho_p, \rho_c$) across Linux 6.1 CFS (aarch64/x86_64) &amp; 6.12/6.18 EEVDF | &gt;219M analyzed requests -->
+    <g style="fill: #5c6b73" transform="translate(111.11076 32.68824)">
+     <text>
+      <tspan style="font: 7.8px 'Liberation Sans'" x="0 5.630646 9.966888 14.303131 18.639374 22.537811 24.27002 26.436234 30.334671 32.500885 34.233093 38.569336 42.467773 46.804016 49.400436 51.132645 55.468887 59.80513 61.971344 64.137558 66.303772 72.79863 74.530838 78.867081 102.251015 104.847435 107.013649 111.349892 115.248329 117.844749 122.180992 126.07943 129.977867 132.144081 136.480324 138.212532 142.548775 146.885017 150.783455 152.949669 157.285912 159.452126 163.788368 165.954582 171.585228 176.347862 181.548317 183.714531 186.310951 190.647194 194.983437 197.579857 201.478294 205.814537 210.15078 214.487022 216.653236 220.551674 224.887917 229.224159 233.560402 237.896645 242.232887 244.829308 246.995522 252.195976 254.36219 258.698433 260.864647 265.20089 269.537132 271.703346 276.039589 278.205803 282.542046 286.878288 289.044502 294.244957 299.445412 304.645866 310.276512 315.039146 317.20536 319.230721 321.396935 325.950188 330.28643 334.622673 338.958916 345.453773 347.619987 351.95623 356.292473 360.628716 362.360924 366.259361 370.157799 374.494041 378.830284 380.996498 383.592918 387.929161 392.265404 396.601646 400.937889 404.836327 407.002541" y="-0.34375">Capacity invariant: min() across Linux 6.1 CFS (aarch64/x86_64) &amp; 6.12/6.18 EEVDF | &gt;219M analyzed requests</tspan>
+      <tspan style="font: oblique 7.8px 'DejaVu Sans'" x="81.463501 94.087814" y="-0.34375">ρρ</tspan>
+      <tspan style="font: oblique 5.46px 'DejaVu Sans'" x="86.412689 99.037003" y="0.9359374999999996">pc</tspan>
+      <tspan style="font: 7.8px 'DejaVu Sans'" x="90.090402" y="-0.34375">,</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_3">
+    <text style="fill: #1b3a57; font: 700 9px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="103.295923" y="65.467795" transform="rotate(-0 103.295923 65.467795)">1. Period-Coupled Constraints</text>
+   </g>
+   <g id="text_4">
+    <!-- Same utilization, different $P_c$: -->
+    <g style="fill: #1a2530" transform="translate(55.935923 85.408255)">
+     <text>
+      <tspan style="font: 7.4px 'Liberation Sans'" x="0 4.929489 9.039795 15.196243 19.306549 21.359894 25.4702 27.523544 29.165497 30.807449 32.449402 36.144714 40.25502 42.308365 43.950317 48.060623 52.170929 54.224274 56.277618 60.387924 62.029877 64.083221 66.136566 70.246872 72.708008 76.818314 80.928619 82.981964 92.538774" y="-0.609375">Same utilization, different :</tspan>
+      <tspan style="font: oblique 7.4px 'DejaVu Sans'" x="85.035309" y="-0.609375">P</tspan>
+      <tspan style="font: oblique 5.18px 'DejaVu Sans'" x="89.49205" y="0.6046874999999998">c</tspan>
+     </text>
+    </g>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(54.360533 94.183384)">5 ms vs. 25 ms vs. 50/100 ms</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(103.295923 102.958512)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(53.059751 111.73364)">• Kernel burst ceiling (Prop. 3):</text>
+    <!--   6.1 &amp; 6.12 enforce burst ≤ $Q_c$ -->
+    <g style="fill: #1a2530" transform="translate(53.197923 120.508768)">
+     <text>
+      <tspan style="font: 7.4px 'Liberation Sans'" x="0 2.053345 4.106689 8.216995 10.27034 14.380646 16.43399 21.36348 23.416824 27.52713 29.580475 33.690781 37.801086 39.854431 43.964737 48.075043 50.128387 54.238693 56.699829 60.395142 64.505447 66.558792 70.669098 74.779404 77.24054 80.935852 82.989197 85.042542 89.098724" y="-0.515625">  6.1 &amp; 6.12 enforce burst ≤ </tspan>
+      <tspan style="font: oblique 7.4px 'DejaVu Sans'" x="91.152069" y="-0.515625">Q</tspan>
+      <tspan style="font: oblique 5.18px 'DejaVu Sans'" x="96.969299" y="0.6984374999999998">c</tspan>
+     </text>
+    </g>
+    <!--   atomically ($Q+1$ returns EINVAL) -->
+    <g style="fill: #1a2530" transform="translate(44.724923 129.536768)">
+     <text>
+      <tspan style="font: 7.4px 'Liberation Sans'" x="0 2.053345 4.106689 8.216995 10.27034 14.380646 20.537094 22.179047 25.874359 29.984665 31.626617 33.26857 36.963882 39.017227 61.070004 63.123349 65.584485 69.694791 71.748135 75.858441 78.319577 82.429883 86.125195 88.17854 93.108029 95.161374 100.498639 105.428128 110.357617 114.467923" y="-0.515625">  atomically ( returns EINVAL)</tspan>
+      <tspan style="font: oblique 7.4px 'DejaVu Sans'" x="41.478363" y="-0.515625">Q</tspan>
+      <tspan style="font: 7.4px 'DejaVu Sans'" x="48.735464 56.367871" y="-0.515625">+1</tspan>
+     </text>
+    </g>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(43.046626 138.330396)">  → 5 ms caps burst bank at 2.55 ms</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(103.295923 147.105524)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(55.115564 155.880652)">• Sub-period slicing (Prop. 2):</text>
+    <!--   Impulses $W &gt; Q_c$ fragment -->
+    <g style="fill: #1a2530" transform="translate(57.119923 164.908652)">
+     <text>
+      <tspan style="font: 7.4px 'Liberation Sans'" x="0 2.053345 4.106689 6.160034 12.316483 16.426788 20.537094 22.179047 25.874359 29.984665 33.679977 60.977171 63.030516 65.083861 67.544997 71.655302 75.765608 81.922057 86.032362 90.142668" y="-0.515625">  Impulses  fragment</tspan>
+      <tspan style="font: oblique 7.4px 'DejaVu Sans'" x="35.733322 52.113217" y="-0.515625">WQ</tspan>
+      <tspan style="font: 7.4px 'DejaVu Sans'" x="44.480811" y="-0.515625">&gt;</tspan>
+      <tspan style="font: oblique 5.18px 'DejaVu Sans'" x="57.930447" y="0.6984374999999998">c</tspan>
+     </text>
+    </g>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(51.998314 173.70228)">  across stalls (MAE = 2.52 ms)</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #c84b18; font: 700 9px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="316.67976" y="65.467795" transform="rotate(-0 316.67976 65.467795)">2. Workload Tail Inversion</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(268.767072 85.408255)">5 ms vs. 50/100 ms p99 flips:</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(316.67976 94.183384)"/>
+    <!-- (+) Compute &amp; saturated closed ($c \geq 16$): -->
+    <g style="fill: #1a2530" transform="translate(248.52576 103.211384)">
+     <text>
+      <tspan style="font: 7.4px 'Liberation Sans'" x="0 2.461136 6.777145 9.238281 11.291626 16.628891 20.739197 26.895645 31.005951 35.116257 37.169601 41.279907 43.333252 48.262741 50.316086 54.011398 58.121704 60.175049 64.285355 66.74649 70.856796 72.910141 77.020447 81.130753 83.184097 86.87941 88.521362 92.631668 96.326981 100.437286 104.547592 106.600937 131.602017 134.063153" y="-0.515625">(+) Compute &amp; saturated closed ():</tspan>
+      <tspan style="font: oblique 7.4px 'DejaVu Sans'" x="109.062073" y="-0.515625">c</tspan>
+      <tspan style="font: 7.4px 'DejaVu Sans'" x="114.565344 122.197751 126.899884" y="-0.515625">≥16</tspan>
+     </text>
+    </g>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(264.144963 112.005012)">    5 ms eliminates &gt;35 ms stalls</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(260.117744 120.78014)">    and cuts closed p99 by 46–73%</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(316.67976 129.555268)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(256.711432 138.330396)">(–) Open bursts (Lua, SORT, HTTP):</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(262.070651 147.105524)">    5 ms degrades p99 +33–106%</text>
+    <!--     Poisson stays neutral ($I = 1.439$) -->
+    <g style="fill: #1a2530" transform="translate(257.66476 156.133524)">
+     <text>
+      <tspan style="font: 7.4px 'Liberation Sans'" x="0 2.053345 4.106689 6.160034 8.213379 13.142868 17.253174 18.895126 22.590439 26.285751 30.396057 34.506363 36.559708 40.25502 42.308365 46.418671 50.113983 53.809296 55.86264 59.972946 64.083252 68.193558 70.246902 72.708038 76.818344 78.460297 80.513641 115.384503" y="-0.515625">    Poisson stays neutral ()</tspan>
+      <tspan style="font: oblique 7.4px 'DejaVu Sans'" x="82.974777" y="-0.515625">I</tspan>
+      <tspan style="font: 7.4px 'DejaVu Sans'" x="86.594305 94.226712 98.928845 101.278104 105.980237 110.68237" y="-0.515625">=1.439</tspan>
+     </text>
+    </g>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(316.67976 164.927152)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(263.215916 173.70228)">(!) Shared parent sibling (H_sib):</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(260.428776 182.477409)">    100 ms sibling inflates A5 6.30×</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #00806e; font: 700 9px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif; text-anchor: middle" x="530.063597" y="65.467795" transform="rotate(-0 530.063597 65.467795)">3. Sub-Second Live Control</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(477.830003 85.408255)">Decouple mode from static q99:</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(530.063597 94.183384)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(474.373972 102.958512)">• Live APC_400ms (q99 &lt; 45 ms):</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(484.102081 111.73364)">  88 burst rollbacks (1.136×)</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(530.063597 120.508768)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(463.993737 129.283896)">• Live APC_rate_1w (0.4 s) &amp; 2w (0.8 s):</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(468.782925 138.059024)">  20 ms slot occupancy (0.30 vs 1.00)</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(472.378284 146.834152)">  → 0–1 rollbacks, ~98% H100 lock</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(469.389378 155.60928)">  → 0.743× steady burst, 0.943× joint</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(530.063597 164.384409)"/>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(474.119597 173.159537)">Scope: pinned single-thread hosts</text>
+    <text style="fill: #1a2530; font: 7.4px 'Liberation Sans', 'DejaVu Sans', 'Arial', sans-serif" transform="translate(472.073034 181.934665)">(virtualized cloud; bare-metal open)</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 200.063235 138.5226 
+Q 208.420602 138.5226 215.444635 138.5226 
+" style="fill: none; stroke: #1b3a57; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 208.644635 133.4226 
+L 215.444635 138.5226 
+L 208.644635 143.6226 
+L 208.644635 133.4226 
+z
+" style="fill: #1b3a57; stroke: #1b3a57; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 416.585069 138.5226 
+Q 424.942436 138.5226 431.96647 138.5226 
+" style="fill: none; stroke: #1b3a57; stroke-width: 1.6; stroke-linecap: round"/>
+    <path d="M 425.16647 133.4226 
+L 431.96647 138.5226 
+L 425.16647 143.6226 
+L 425.16647 133.4226 
+z
+" style="fill: #1b3a57; stroke: #1b3a57; stroke-width: 1.6; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pa05f33e6de">
+   <rect x="2.88" y="2.88" width="627.59952" height="253.19952"/>
+  </clipPath>
+ </defs>
+</svg>

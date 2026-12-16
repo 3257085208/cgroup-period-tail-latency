@@ -1,0 +1,8 @@
+track,scope,arm,ratio,lo,hi,n_blocks
+micro1,max_gap_ms_vs_H5,H10_Bpc,1.6625,1.1299,2.7299,5
+micro1,max_gap_ms_vs_H5,H25_Bpc,2.4071,1.1538,4.7622,5
+micro1,max_gap_ms_vs_H5,H50,1.611,0.8762,2.755,5
+micro1,max_gap_ms_vs_H5,H5_Bc,1.8066,0.6209,3.9945,5
+micro1,max_gap_ms_vs_H5,H5_Bpc,1.1144,0.66,1.8815,5
+micro1,max_gap_ms_vs_H5,S5_B,0.5556,0.3051,0.9362,5
+micro1,max_gap_ms_vs_H5,free,1.5978,0.9077,2.6336,5

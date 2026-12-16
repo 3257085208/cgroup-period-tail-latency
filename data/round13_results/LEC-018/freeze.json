@@ -1,0 +1,664 @@
+{
+  "utc": "2026-12-16T18:09:32Z",
+  "node": "localhost",
+  "arch": "aarch64",
+  "cpus": 1,
+  "kernel": "6.1.0-47-arm64",
+  "host_telemetry": {
+    "cpu_model": "Neoverse-N1",
+    "cpu_mhz": null,
+    "cpufreq_governor": null,
+    "numa_nodes": 1,
+    "virtualization": "kvm",
+    "scheduler_family": "CFS",
+    "kernel_version_full": "#1 SMP Debian 6.1.170-3 (2026-05-08)",
+    "lscpu": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  1\nOn-line CPU(s) list:                     0\nVendor ID:                               ARM\nBIOS Vendor ID:                          QEMU\nModel name:                              Neoverse-N1\nBIOS Model name:                         virt-7.2  CPU @ 2.0GHz\nBIOS CPU family:                         1\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                r3p1\nBogoMIPS:                                50.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected"
+  },
+  "python": "3.11.2",
+  "redis": null,
+  "kit": {
+    "verified_files": 13,
+    "kit_sha256": "ba99353916c0b6d7579e05948e39c20d680ad98789c6ea6cef2a013ea46e4a6d"
+  },
+  "suite": "micro13",
+  "profile": "micro13",
+  "tracks": [
+    "K_burst"
+  ],
+  "trace_mode": "audit",
+  "calibration": {},
+  "burst_matrix": {
+    "kernel_release": "6.1.0-47-arm64",
+    "kernel_version": "#1 SMP Debian 6.1.170-3 (2026-05-08)",
+    "order_a_tests": [
+      {
+        "label": "eq_quota",
+        "cpu_max": "5000 10000",
+        "write_burst": 5000,
+        "status": "accepted",
+        "readback_burst": "5000",
+        "error": ""
+      },
+      {
+        "label": "quota_plus_1",
+        "cpu_max": "5000 10000",
+        "write_burst": 5001,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      },
+      {
+        "label": "eq_period",
+        "cpu_max": "5000 10000",
+        "write_burst": 10000,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      }
+    ],
+    "order_b_shrink_test": {
+      "initial_cpu_max": "25000 50000",
+      "initial_burst": 25000,
+      "shrink_target": "5000 10000",
+      "status": "errno_22",
+      "readback_cpu_max": "25000 50000",
+      "readback_burst": "25000",
+      "error": "[Errno 22] Invalid argument"
+    },
+    "runtime_effective_probe": {
+      "baseline_b0": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 100181960,
+          "cpu_ns": 53179040,
+          "first_stall_rel_ns": 4169480,
+          "first_stall_cpu_ns": 3780320,
+          "first_stall_gap_ns": 1012320,
+          "max_gap_ms": 5.0113,
+          "sink": 11996012960147082386
+        },
+        "cg_delta": {
+          "usage_usec": 71990,
+          "nr_periods": 48,
+          "nr_throttled": 17,
+          "throttled_usec": 46749,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      "burst_bq": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 102019960,
+          "cpu_ns": 54824400,
+          "first_stall_rel_ns": 8007720,
+          "first_stall_cpu_ns": 8013480,
+          "first_stall_gap_ns": 4010880,
+          "max_gap_ms": 6.013,
+          "sink": 2796270298093664334
+        },
+        "cg_delta": {
+          "usage_usec": 73632,
+          "nr_periods": 49,
+          "nr_throttled": 17,
+          "throttled_usec": 47171,
+          "nr_bursts": 2,
+          "burst_usec": 5000
+        }
+      }
+    },
+    "supported": true
+  },
+  "plan": {
+    "micro1": [
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 0,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 402852854
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 1,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 848155989
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 2,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 906453290
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 3,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 517535426
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 4,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 971460810
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 5,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 973343973
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 6,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 363405808
+      },
+      {
+        "track": "micro1",
+        "block": 0,
+        "order": 7,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 438365855
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 0,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 343169684
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 1,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 148004783
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 2,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 596219297
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 3,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1070491191
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 4,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 354997182
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 5,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 987493193
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 6,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 626308052
+      },
+      {
+        "track": "micro1",
+        "block": 1,
+        "order": 7,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 401786399
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 0,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 238705963
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 1,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 213763143
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 2,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 486073877
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 3,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 624214433
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 4,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1016327677
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 5,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1009418981
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 6,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 315899849
+      },
+      {
+        "track": "micro1",
+        "block": 2,
+        "order": 7,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 939358944
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 0,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 836060427
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 1,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 309631566
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 2,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 825637697
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 3,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 690857223
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 4,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 969673270
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 5,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1033420019
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 6,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 226103387
+      },
+      {
+        "track": "micro1",
+        "block": 3,
+        "order": 7,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 694817753
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 0,
+        "arm": "S5_B",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 357868434
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 1,
+        "arm": "free",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 1047956129
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 2,
+        "arm": "H50",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 680929823
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 3,
+        "arm": "H10_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 339033680
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 4,
+        "arm": "H25_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 219266163
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 5,
+        "arm": "H5_Bc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 40814434
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 6,
+        "arm": "H5_Bpc",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 192868037
+      },
+      {
+        "track": "micro1",
+        "block": 4,
+        "order": 7,
+        "arm": "H5",
+        "warmup_ms": 2000,
+        "run_ms": 10000,
+        "thresh_us": 200,
+        "seed": 499199715
+      }
+    ],
+    "tracks": {
+      "K_burst": [
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 1,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 2,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 0,
+          "order": 3,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 1,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 2,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 1,
+          "order": 3,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 0,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 1,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 2,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 2,
+          "order": 3,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 0,
+          "arm": "H100",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 1,
+          "arm": "H25",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 2,
+          "arm": "H5",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        },
+        {
+          "track": "K_burst",
+          "block": 3,
+          "order": 3,
+          "arm": "H50",
+          "warmup_ms": 1000,
+          "run_ms": 8000,
+          "thresh_us": 200
+        }
+      ]
+    }
+  }
+}

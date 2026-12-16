@@ -1,0 +1,148 @@
+{
+  "utc": "2026-12-16T18:09:32Z",
+  "node": "localhost",
+  "arch": "aarch64",
+  "cpus": 1,
+  "kernel": "6.1.0-47-arm64",
+  "python": "3.11.2",
+  "mem_mb": 5928.2,
+  "disk_free_mb": 20663.2,
+  "cgroup_fstype": "cgroup2",
+  "host_telemetry": {
+    "cpu_model": "Neoverse-N1",
+    "cpu_mhz": null,
+    "cpufreq_governor": null,
+    "numa_nodes": 1,
+    "virtualization": "kvm",
+    "scheduler_family": "CFS",
+    "kernel_version_full": "#1 SMP Debian 6.1.170-3 (2026-05-08)",
+    "lscpu": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  1\nOn-line CPU(s) list:                     0\nVendor ID:                               ARM\nBIOS Vendor ID:                          QEMU\nModel name:                              Neoverse-N1\nBIOS Model name:                         virt-7.2  CPU @ 2.0GHz\nBIOS CPU family:                         1\nModel:                                   1\nThread(s) per core:                      1\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                r3p1\nBogoMIPS:                                50.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm lrcpc dcpop asimddp\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected"
+  },
+  "gcc": "/usr/bin/gcc",
+  "redis": null,
+  "safety": {
+    "ok": true,
+    "load1": 0.22,
+    "load5": 0.17,
+    "load15": 0.07,
+    "idle_pct": 100.0,
+    "steal_pct": 0.0,
+    "active_services": [],
+    "reasons": []
+  },
+  "compiled": {
+    "micro_work": "/tmp/r13_bin/micro_work",
+    "http_work": "/tmp/r13_bin/http_work"
+  },
+  "compile_err": null,
+  "micro_smoke": {
+    "batch_iters": 2250,
+    "batches": 198025,
+    "iters": 445556250,
+    "wall_ns": 600002520,
+    "cpu_ns": 599381280,
+    "cpu_ratio": 0.998965,
+    "throughput_mops": 742.5906,
+    "thresh_us": 200,
+    "n_gaps": 0,
+    "max_gap_ms": 0.0,
+    "gap_p50_ms": 0.0,
+    "gap_p95_ms": 0.0,
+    "gap_p99_ms": 0.0,
+    "ge_1ms": 0,
+    "ge_2ms": 0,
+    "ge_5ms": 0,
+    "ge_10ms": 0,
+    "ge_20ms": 0,
+    "ge_50ms": 0,
+    "sink": 13339510330940745254
+  },
+  "subtree": "/sys/fs/cgroup/r13_delegated",
+  "subtree_err": null,
+  "burst_matrix": {
+    "kernel_release": "6.1.0-47-arm64",
+    "kernel_version": "#1 SMP Debian 6.1.170-3 (2026-05-08)",
+    "order_a_tests": [
+      {
+        "label": "eq_quota",
+        "cpu_max": "5000 10000",
+        "write_burst": 5000,
+        "status": "accepted",
+        "readback_burst": "5000",
+        "error": ""
+      },
+      {
+        "label": "quota_plus_1",
+        "cpu_max": "5000 10000",
+        "write_burst": 5001,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      },
+      {
+        "label": "eq_period",
+        "cpu_max": "5000 10000",
+        "write_burst": 10000,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      }
+    ],
+    "order_b_shrink_test": {
+      "initial_cpu_max": "25000 50000",
+      "initial_burst": 25000,
+      "shrink_target": "5000 10000",
+      "status": "errno_22",
+      "readback_cpu_max": "25000 50000",
+      "readback_burst": "25000",
+      "error": "[Errno 22] Invalid argument"
+    },
+    "runtime_effective_probe": {
+      "baseline_b0": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 100181960,
+          "cpu_ns": 53179040,
+          "first_stall_rel_ns": 4169480,
+          "first_stall_cpu_ns": 3780320,
+          "first_stall_gap_ns": 1012320,
+          "max_gap_ms": 5.0113,
+          "sink": 11996012960147082386
+        },
+        "cg_delta": {
+          "usage_usec": 71990,
+          "nr_periods": 48,
+          "nr_throttled": 17,
+          "throttled_usec": 46749,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      "burst_bq": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 102019960,
+          "cpu_ns": 54824400,
+          "first_stall_rel_ns": 8007720,
+          "first_stall_cpu_ns": 8013480,
+          "first_stall_gap_ns": 4010880,
+          "max_gap_ms": 6.013,
+          "sink": 2796270298093664334
+        },
+        "cg_delta": {
+          "usage_usec": 73632,
+          "nr_periods": 49,
+          "nr_throttled": 17,
+          "throttled_usec": 47171,
+          "nr_bursts": 2,
+          "burst_usec": 5000
+        }
+      }
+    },
+    "supported": true
+  },
+  "calibration": null,
+  "cal_err": null,
+  "recommended_role": "1vcpu_micro",
+  "skip_reasons": []
+}
