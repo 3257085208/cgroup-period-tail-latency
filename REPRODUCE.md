@@ -44,4 +44,4 @@ sudo DELEGATED_SUBTREE=/sys/fs/cgroup/r14_delegated python3 launch.py --suite al
 
 ## 4. Archival Raw Packet Data Note
 
-Multi-gigabyte raw packet archives exceeding GitHub per-file limits (full Round 8–14 gzipped request dumps outside the sampled `A2` traces, `micro1` gaps, and Round 13–14 extracted summaries) are retained in institutional storage and are ready for Zenodo DOI archiving (`v1.4.0`).
+Multi-gigabyte raw packet archives exceeding GitHub per-file limits (full Round 8–14 gzipped request dumps outside the sampled `A2` traces, `micro1` gaps, and Round 13–14 extracted summaries) are retained in institutional storage and are ready for Zenodo DOI archiving (`v1.5.0`).

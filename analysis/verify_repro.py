@@ -132,23 +132,42 @@ def verify_round14_claims() -> dict:
 
     live10 = {}
     for host in ("LEC-069", "LEC-058"):
-        comp = {(r["scope"], r["arm"]): float(r["ratio"])
-                for r in csv.DictReader((r14_dir / host / "comparison.csv").open(encoding="utf-8"))
-                if r["track"] == "C_live_10"}
+        comp_rows = {
+            (r["scope"], r["arm"]): (float(r["ratio"]), float(r["lo"]), float(r["hi"]))
+            for r in csv.DictReader((r14_dir / host / "comparison.csv").open(encoding="utf-8"))
+            if r["track"] == "C_live_10"
+        }
         summ = json.loads((r14_dir / host / "summary.json").read_text(encoding="utf-8"))["tracks"]["C_live_10"]
         be = list(csv.DictReader((r14_dir / host / "block_effects_C_live_10.csv").open(encoding="utf-8")))
+        st = list(csv.DictReader((r14_dir / host / "tracks" / "C_live_10" / "stages.csv").open(encoding="utf-8")))
         b1w = [r for r in be if r["arm"] == "APC_rate_1w" and r["mode"] == "burst"]
+        st_1w = [r for r in st if r["arm"] == "APC_rate_1w" and r["mode"] == "burst"]
+        st_h5 = [r for r in st if r["arm"] == "H5" and r["mode"] == "burst"]
+        ba = comp_rows[("periodic_200ms|both_all|p99_vs_H5", "APC_rate_1w")]
+        bs = comp_rows[("periodic_200ms|both_steady|p99_vs_H5", "APC_rate_1w")]
         live10[host] = {
             "steal_pct_max": summ["steal_pct_max"],
-            "1w_burst_all": comp[("periodic_200ms|burst|p99_vs_H5", "APC_rate_1w")],
-            "1w_burst_steady": comp[("periodic_200ms|burst|steady_p99_vs_H5", "APC_rate_1w")],
-            "1w_both_all": comp[("periodic_200ms|both_all|p99_vs_H5", "APC_rate_1w")],
-            "1w_both_steady": comp[("periodic_200ms|both_steady|p99_vs_H5", "APC_rate_1w")],
-            "2w_both_steady": comp[("periodic_200ms|both_steady|p99_vs_H5", "APC_rate_2w")],
+            "1w_burst_all": comp_rows[("periodic_200ms|burst|p99_vs_H5", "APC_rate_1w")][0],
+            "1w_burst_steady": comp_rows[("periodic_200ms|burst|steady_p99_vs_H5", "APC_rate_1w")][0],
+            "1w_both_all": ba[0],
+            "1w_both_all_ci": [ba[1], ba[2]],
+            "1w_both_steady": bs[0],
+            "1w_both_steady_ci": [bs[1], bs[2]],
+            "2w_both_steady": comp_rows[("periodic_200ms|both_steady|p99_vs_H5", "APC_rate_2w")][0],
             "1w_burst_wins_whole": f"{sum(1 for r in b1w if float(r['ratio_all_vs_H5']) < 1.0)}/{len(b1w)}",
             "1w_burst_wins_steady": f"{sum(1 for r in b1w if float(r['ratio_steady_vs_H5']) < 1.0)}/{len(b1w)}",
+            "stages_disp_gt3ms": sum(1 for r in st if float(r["disp_p99"]) > 3.0),
+            "h5_burst_disp_p99_med": round(statistics.median(float(r["disp_p99"]) for r in st_h5), 3),
+            "1w_burst_disp_p99_med": round(statistics.median(float(r["disp_p99"]) for r in st_1w), 3),
+            "h5_burst_resp_p99_med": round(statistics.median(float(r["resp_p99"]) for r in st_h5), 3),
+            "1w_burst_resp_p99_med": round(statistics.median(float(r["resp_p99"]) for r in st_1w), 3),
         }
         assert float(live10[host]["steal_pct_max"]) == 0.0
+        assert live10[host]["1w_both_steady_ci"][1] < 1.0
+    assert live10["LEC-069"]["1w_both_all_ci"][1] < 1.0
+    assert live10["LEC-058"]["1w_both_all_ci"][1] > 1.0
+    assert live10["LEC-069"]["stages_disp_gt3ms"] == 9
+    assert live10["LEC-058"]["stages_disp_gt3ms"] == 0
     return {
         "global_totals": {
             "runs": gta["total_runs_or_stage_units"],

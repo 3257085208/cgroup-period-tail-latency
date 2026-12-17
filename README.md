@@ -16,7 +16,8 @@ Public artifact and reproducibility repository for:
 - `data/round13_results/` — Complete Round 13 per-node execution summaries across `LEC-069`, `LEC-058`, `LEC-018`, and `LEC-039`: kernel `burst_matrix` (`Order-A/B/C`), `K_burst`, `M_model`, `Q_sens`, `W_ratio`, `H_sib`, `B_mix`, and live `C_live_rate` window telemetry (`r13_derived.json`, `comparison.csv`, `stages.csv`, `windows.csv`, `SHA256SUMS.txt`).
 - `data/round14_results/` — Complete Round 14 `C_ablation` (`LEC-069`, $n=6$) and dual-host `C_live_10` (`LEC-069` & `LEC-058`, $n=10$/host) derived summaries, unfiltered per-block tables (`block_effects_*.csv`), stage/window logs, and `r14_derived.json`.
 - `data/global_trace_audit.json` & `.csv` — Complete per-round request trace ledger accounting for **298,423,879** generated requests (**295,026,417** formally analyzed) across **1,927** run/stage units alongside excluded warm-up and buggy records.
-- `analysis/` — Reproducibility scripts (`verify_repro.py`, `audit_global_traces.py`, `gen_figs.py`) and regenerated `figures/` (`v1.4.0`).
+- `analysis/` — Reproducibility scripts (`verify_repro.py`, `audit_global_traces.py`, `gen_figs.py`) and regenerated `figures/` (`v1.5.0`).
+- `supplementary.pdf` — Accompanying JSA Online Supplementary Material (Tables S1–S13, including host admission matrix, per-block `C_live_10`, and `dispatch_p99` vs.\ `resp_p99` stage audits).
 
 ## Quick One-Minute Checks
 
