@@ -108,12 +108,65 @@ def verify_round13_claims() -> dict:
     }
 
 
+def verify_round14_claims() -> dict:
+    from pathlib import Path
+    repo_root = Path(__file__).resolve().parents[1]
+    gta = json.loads((repo_root / "data" / "global_trace_audit.json").read_text(encoding="utf-8"))
+    assert gta["total_runs_or_stage_units"] == 1927
+    assert gta["total_generated_requests_accounted"] == 298423879
+    assert gta["total_formally_analyzed_requests"] == 295026417
+
+    r14_dir = repo_root / "data" / "round14_results"
+    wins = list(csv.DictReader((r14_dir / "LEC-069" / "tracks" / "C_ablation" / "windows.csv").open(encoding="utf-8")))
+    ablation = {}
+    for arm in ("APC_rate_only", "APC_slot_only", "APC_combined"):
+        p3k = [w for w in wins if w["arm"] == arm and w["label"] == "poisson_3k"]
+        cls = [w for w in wins if w["arm"] == arm and w["label"] == "closed"]
+        pct_h100 = round(100.0 * sum(1 for w in p3k if w["target"] == "H100") / len(p3k), 2)
+        cls_rb = sum(1 for w in cls if w["rollback"] == "True")
+        ablation[arm] = {"poisson_3k_pct_H100": pct_h100, "closed_rollbacks": cls_rb}
+    assert ablation["APC_rate_only"]["poisson_3k_pct_H100"] == 100.0
+    assert ablation["APC_slot_only"]["poisson_3k_pct_H100"] < 1.0
+    assert ablation["APC_combined"]["poisson_3k_pct_H100"] < 1.0
+    assert ablation["APC_combined"]["closed_rollbacks"] == 0
+
+    live10 = {}
+    for host in ("LEC-069", "LEC-058"):
+        comp = {(r["scope"], r["arm"]): float(r["ratio"])
+                for r in csv.DictReader((r14_dir / host / "comparison.csv").open(encoding="utf-8"))
+                if r["track"] == "C_live_10"}
+        summ = json.loads((r14_dir / host / "summary.json").read_text(encoding="utf-8"))["tracks"]["C_live_10"]
+        be = list(csv.DictReader((r14_dir / host / "block_effects_C_live_10.csv").open(encoding="utf-8")))
+        b1w = [r for r in be if r["arm"] == "APC_rate_1w" and r["mode"] == "burst"]
+        live10[host] = {
+            "steal_pct_max": summ["steal_pct_max"],
+            "1w_burst_all": comp[("periodic_200ms|burst|p99_vs_H5", "APC_rate_1w")],
+            "1w_burst_steady": comp[("periodic_200ms|burst|steady_p99_vs_H5", "APC_rate_1w")],
+            "1w_both_all": comp[("periodic_200ms|both_all|p99_vs_H5", "APC_rate_1w")],
+            "1w_both_steady": comp[("periodic_200ms|both_steady|p99_vs_H5", "APC_rate_1w")],
+            "2w_both_steady": comp[("periodic_200ms|both_steady|p99_vs_H5", "APC_rate_2w")],
+            "1w_burst_wins_whole": f"{sum(1 for r in b1w if float(r['ratio_all_vs_H5']) < 1.0)}/{len(b1w)}",
+            "1w_burst_wins_steady": f"{sum(1 for r in b1w if float(r['ratio_steady_vs_H5']) < 1.0)}/{len(b1w)}",
+        }
+        assert float(live10[host]["steal_pct_max"]) == 0.0
+    return {
+        "global_totals": {
+            "runs": gta["total_runs_or_stage_units"],
+            "generated": gta["total_generated_requests_accounted"],
+            "formal": gta["total_formally_analyzed_requests"],
+        },
+        "c_ablation_poisson_3k": ablation,
+        "c_live_10_dual_host": live10,
+    }
+
+
 def main() -> None:
     res = {
         "a2_repeated_measures": verify_a2_repeated_measures(),
         "cfast_window_audit": verify_cfast_windows(),
         "a2_1ms_timelines": verify_timeline_sample(),
         "round13_remediation_audit": verify_round13_claims(),
+        "round14_ablation_and_dual_host": verify_round14_claims(),
     }
     print(json.dumps(res, indent=2))
 

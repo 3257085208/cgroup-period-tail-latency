@@ -1,8 +1,8 @@
 {
-  "total_runs_or_stage_units": 1817,
-  "total_generated_requests_accounted": 223202506,
+  "total_runs_or_stage_units": 1927,
+  "total_generated_requests_accounted": 298423879,
   "total_warmup_or_pilot_excluded": 3397462,
-  "total_formally_analyzed_requests": 219805044,
+  "total_formally_analyzed_requests": 295026417,
   "rounds": [
     {
       "round": "R5-R6 (incl. cpu sweeps)",
@@ -73,6 +73,16 @@
       "protocol_bug_excluded": 0,
       "formally_analyzed_requests": 38222338,
       "notes": "184 micro1+K_burst runs across 4 nodes + formal app traces (LEC-069=27,875,423, LEC-058=10,346,915, LEC-018=0, LEC-039=0); Order-A/B/C burst matrix & M_model impulse checks included."
+    },
+    {
+      "round": "R14",
+      "category": "C_ablation_and_C_live_10_replication",
+      "runs": 110,
+      "generated_requests": 75221373,
+      "warmup_or_pilot_excluded": 0,
+      "protocol_bug_excluded": 0,
+      "formally_analyzed_requests": 75221373,
+      "notes": "110 runs (410 formal 45s stages) spanning C_ablation (LEC-069 n=6) & C_live_10 (LEC-069+LEC-058 n=10 each): LEC-069=45,812,323 (70 runs); LEC-058=29,409,050 (40 runs)."
     }
   ]
 }

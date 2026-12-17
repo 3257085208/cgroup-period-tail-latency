@@ -1,0 +1,148 @@
+{
+  "utc": "2026-12-17T02:38:57Z",
+  "node": "VM-16-7-debian",
+  "arch": "x86_64",
+  "cpus": 2,
+  "kernel": "6.12.107+deb13-amd64",
+  "python": "3.13.5",
+  "mem_mb": 1973.6,
+  "disk_free_mb": 38699.2,
+  "cgroup_fstype": "cgroup2",
+  "host_telemetry": {
+    "cpu_model": "AMD EPYC 7K62 48-Core Processor",
+    "cpu_mhz": 2595.124,
+    "cpufreq_governor": null,
+    "numa_nodes": 1,
+    "virtualization": "kvm",
+    "scheduler_family": "EEVDF",
+    "kernel_version_full": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29)",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7K62 48-Core Processor\nCPU family:                              23\nModel:                                   49\nThread(s) per core:                      1\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                0\nBogoMIPS:                                5190.24\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext ibpb vmmcall fsgsbase bmi1 avx2 smep bmi2 rdseed adx smap clflushopt sha_ni xsaveopt xsavec xgetbv1 arat\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                8 MiB (2 instances)\nL3 cache:                                16 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Mitigation; untrained return thunk; SMT disabled\nVulnerability Spec rstack overflow:      Vulnerable\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected"
+  },
+  "gcc": "/usr/bin/gcc",
+  "redis": "Redis server v=8.0.2 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=b843bbd074c0e1da",
+  "safety": {
+    "ok": true,
+    "load1": 0.09,
+    "load5": 0.25,
+    "load15": 0.16,
+    "idle_pct": 100.0,
+    "steal_pct": 0.0,
+    "active_services": [],
+    "reasons": []
+  },
+  "compiled": {
+    "micro_work": "/tmp/r14_bin/micro_work",
+    "http_work": "/tmp/r14_bin/http_work"
+  },
+  "compile_err": null,
+  "micro_smoke": {
+    "batch_iters": 1379,
+    "batches": 197706,
+    "iters": 272636574,
+    "wall_ns": 600001619,
+    "cpu_ns": 599854857,
+    "cpu_ratio": 0.999755,
+    "throughput_mops": 454.3931,
+    "thresh_us": 200,
+    "n_gaps": 0,
+    "max_gap_ms": 0.0,
+    "gap_p50_ms": 0.0,
+    "gap_p95_ms": 0.0,
+    "gap_p99_ms": 0.0,
+    "ge_1ms": 0,
+    "ge_2ms": 0,
+    "ge_5ms": 0,
+    "ge_10ms": 0,
+    "ge_20ms": 0,
+    "ge_50ms": 0,
+    "sink": 3398276711977028027
+  },
+  "subtree": "/sys/fs/cgroup/r14_delegated",
+  "subtree_err": null,
+  "burst_matrix": {
+    "kernel_release": "6.12.107+deb13-amd64",
+    "kernel_version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.107-1 (2026-08-29)",
+    "order_a_tests": [
+      {
+        "label": "eq_quota",
+        "cpu_max": "5000 10000",
+        "write_burst": 5000,
+        "status": "accepted",
+        "readback_burst": "5000",
+        "error": ""
+      },
+      {
+        "label": "quota_plus_1",
+        "cpu_max": "5000 10000",
+        "write_burst": 5001,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      },
+      {
+        "label": "eq_period",
+        "cpu_max": "5000 10000",
+        "write_burst": 10000,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      }
+    ],
+    "order_b_shrink_test": {
+      "initial_cpu_max": "25000 50000",
+      "initial_burst": 25000,
+      "shrink_target": "5000 10000",
+      "status": "errno_22",
+      "readback_cpu_max": "25000 50000",
+      "readback_burst": "25000",
+      "error": "[Errno 22] Invalid argument"
+    },
+    "runtime_effective_probe": {
+      "baseline_b0": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 100000131,
+          "cpu_ns": 53369598,
+          "first_stall_rel_ns": 4224607,
+          "first_stall_cpu_ns": 4241663,
+          "first_stall_gap_ns": 628570,
+          "max_gap_ms": 6.6399,
+          "sink": 5430920941275111661
+        },
+        "cg_delta": {
+          "usage_usec": 71752,
+          "nr_periods": 48,
+          "nr_throttled": 19,
+          "throttled_usec": 55025,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      "burst_bq": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 102427295,
+          "cpu_ns": 53833307,
+          "first_stall_rel_ns": 11798988,
+          "first_stall_cpu_ns": 11812029,
+          "first_stall_gap_ns": 5632920,
+          "max_gap_ms": 6.6329,
+          "sink": 5511510577765555997
+        },
+        "cg_delta": {
+          "usage_usec": 72608,
+          "nr_periods": 49,
+          "nr_throttled": 17,
+          "throttled_usec": 48550,
+          "nr_bursts": 1,
+          "burst_usec": 2550
+        }
+      }
+    },
+    "supported": true
+  },
+  "redis_lua_us": 79.66,
+  "cal_err": null,
+  "recommended_role": "2vcpu_app",
+  "skip_reasons": []
+}

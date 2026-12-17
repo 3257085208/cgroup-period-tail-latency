@@ -164,6 +164,39 @@ def main() -> None:
             "notes": f"{r13_micro_runs} micro1+K_burst runs across 4 nodes + formal app traces ({', '.join(r13_notes)}); Order-A/B/C burst matrix & M_model impulse checks included.",
         })
 
+    # 8. Round 14 live feature ablation (C_ablation) & 10-block multi-host replication (C_live_10)
+    r14 = ROOT / "data" / "round14_results"
+    r14_total_app = 0
+    r14_runs = 0
+    r14_notes = []
+    for node in ["LEC-069", "LEC-058"]:
+        nd = r14 / node
+        if not nd.exists():
+            continue
+        node_n = 0
+        node_r = 0
+        for tdir in sorted((nd / "tracks").iterdir()) if (nd / "tracks").exists() else []:
+            rcsv = tdir / "runs.csv"
+            scsv = tdir / "stages.csv"
+            if rcsv.exists():
+                node_r += len(list(csv.DictReader(rcsv.open(encoding="utf-8"))))
+            if scsv.exists():
+                node_n += sum(int(x["n"]) for x in csv.DictReader(scsv.open(encoding="utf-8")))
+        r14_runs += node_r
+        r14_total_app += node_n
+        r14_notes.append(f"{node}={node_n:,} ({node_r} runs)")
+    if r14_total_app or r14_runs:
+        rows.append({
+            "round": "R14",
+            "category": "C_ablation_and_C_live_10_replication",
+            "runs": r14_runs,
+            "generated_requests": r14_total_app,
+            "warmup_or_pilot_excluded": 0,
+            "protocol_bug_excluded": 0,
+            "formally_analyzed_requests": r14_total_app,
+            "notes": f"110 runs (410 formal 45s stages) spanning C_ablation (LEC-069 n=6) & C_live_10 (LEC-069+LEC-058 n=10 each): {'; '.join(r14_notes)}.",
+        })
+
     totals = {
         "total_runs_or_stage_units": sum(r["runs"] for r in rows),
         "total_generated_requests_accounted": sum(r["generated_requests"] for r in rows),
@@ -176,7 +209,7 @@ def main() -> None:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(rows)
-    print(json.dumps({"total_generated": totals["total_generated_requests_accounted"], "total_formal": totals["total_formally_analyzed_requests"]}, indent=2))
+    print(json.dumps({"total_runs": totals["total_runs_or_stage_units"], "total_generated": totals["total_generated_requests_accounted"], "total_formal": totals["total_formally_analyzed_requests"]}, indent=2))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,136 @@
+{
+  "node": "VM-16-7-debian",
+  "archives": [
+    {
+      "file": "REPORT.md",
+      "bytes": 14615,
+      "sha256": "0fbb2763922462c562d84695486d06261cf266ebc3ff0fd2a5af46141b34b0cf"
+    },
+    {
+      "file": "block_effects_C_ablation.csv",
+      "bytes": 11913,
+      "sha256": "f887438d2b9a17b444dc66cc89e413f06e7a4136a9263c3f77d842be975dc3f8"
+    },
+    {
+      "file": "block_effects_C_live_10.csv",
+      "bytes": 10097,
+      "sha256": "cbb3aec83b48d7f4b7a018ba0c7907db639f578e46b97dca8e34855b03b89f5c"
+    },
+    {
+      "file": "comparison.csv",
+      "bytes": 8259,
+      "sha256": "be770524851aeff89b6ad8f6ea95053ad5213b99e015a8aec42e3e8bf6420e9c"
+    },
+    {
+      "file": "freeze.json",
+      "bytes": 36070,
+      "sha256": "8482773db82ce9e7ee81cf38f11c6aaae8cae62d95ceae24d6b4a72eaed12cf6"
+    },
+    {
+      "file": "preflight.json",
+      "bytes": 6767,
+      "sha256": "f5c0f89d4134eb83a422768f92fc13f3e3fb6fec427d1dca78a49c3c208409f1"
+    },
+    {
+      "file": "round14_VM-16-7-debian_meta.zip",
+      "bytes": 593815,
+      "sha256": "1b9b4fff3d0ecd4d4d6717305c4528b336270f02164cf61fff35f89b7082297e"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part01.zip",
+      "bytes": 5432664,
+      "sha256": "45ad45b73d8d842e8973e3fdcbc20b4036341a331cb73e2ce653b6df15af91c6"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part02.zip",
+      "bytes": 5463123,
+      "sha256": "f9ebe5645458363760d657a6aff2c6384203fd9a27cc213dbebec8c1de17a3f6"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part03.zip",
+      "bytes": 5413870,
+      "sha256": "b1a9f6b1a46c49f7a5cd8ecf1b61d14ccd9fa41307638b38d6212460b512191b"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part04.zip",
+      "bytes": 5428964,
+      "sha256": "122fbbdae7e18e14ed8f7ce070f93acbf27302cae6165c82251c7ce25e9e81b2"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part05.zip",
+      "bytes": 5447312,
+      "sha256": "de04cb85e65d50bcc6ec50e50098172feb38a38df340cfff59b7c253e9361d87"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part06.zip",
+      "bytes": 5468906,
+      "sha256": "7761c550ce5acc9f68b78030df5a70a82b5fd3456e8e4fc1dd89e5450233acd2"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part07.zip",
+      "bytes": 5481431,
+      "sha256": "2fd037c031b76a7c74c09f2e88d543bd641799776d1a52852940eb4ee6009b17"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part08.zip",
+      "bytes": 5488170,
+      "sha256": "d6896bd72443f914d5d0eb60c782ab51ffe3b98a31adb5ae0cfaf5f30623da09"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part09.zip",
+      "bytes": 5446526,
+      "sha256": "2d18dd2d77cf8cefda55ed0cec3d9aa943c6fd1c7387d9c487c6e407adfd86c5"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part10.zip",
+      "bytes": 5462140,
+      "sha256": "7909d53bcb985fc40a62ee93ea458aa8517393c85ba1895e1ce30d843b976ffe"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part11.zip",
+      "bytes": 7575980,
+      "sha256": "df58da52fa992c23ad868f20ef500ccace8bd0dd3cf750d3cca5c81fc833a347"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part12.zip",
+      "bytes": 7484215,
+      "sha256": "33d55876a21aba918aed5ad27a7c22c359438c15f18416ac63df44e643d6c835"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part13.zip",
+      "bytes": 7481570,
+      "sha256": "f4da7cabba2bac1f4aed1f6bbed2edbf9d78d730d1924403451ca59f17163772"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part14.zip",
+      "bytes": 7481454,
+      "sha256": "8663a72d7a64df15be9619c02b986e9b172f67ae6f2a62d5d51e298e39737239"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part15.zip",
+      "bytes": 7519270,
+      "sha256": "497a781e7fbd78bc19406c51644aa046b823753ebe06804e57286e4c18782dc0"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part16.zip",
+      "bytes": 7592472,
+      "sha256": "9d9013aab853a59d76642b723705429b224e9cc60c63685ea65c1178c92004ae"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part17.zip",
+      "bytes": 7427197,
+      "sha256": "2759f9054d6a805daa941947f75b99e430ff525751e1847162cf1fe229dadcb8"
+    },
+    {
+      "file": "round14_VM-16-7-debian_part18.zip",
+      "bytes": 7473899,
+      "sha256": "b25ae6711f2fa55da3f847986e668d5e4f56c1fd9fff2d417f9749025f44146f"
+    },
+    {
+      "file": "summary.json",
+      "bytes": 144705,
+      "sha256": "bbe941a48622645d16511b9b6c4c45cc6e636677e3096ef7197d60cbaec90eb4"
+    }
+  ],
+  "max_archive_bytes": 7592472
+}

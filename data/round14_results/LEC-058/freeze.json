@@ -1,0 +1,875 @@
+{
+  "utc": "2026-12-17T02:38:57Z",
+  "node": "iZwz9a7qbq8w6z0cj035o1Z",
+  "arch": "x86_64",
+  "cpus": 2,
+  "kernel": "6.12.105+deb13-amd64",
+  "host_telemetry": {
+    "cpu_model": "Intel(R) Xeon(R) Platinum",
+    "cpu_mhz": 2500.0,
+    "cpufreq_governor": null,
+    "numa_nodes": 1,
+    "virtualization": "kvm",
+    "scheduler_family": "EEVDF",
+    "kernel_version_full": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.105-1 (2026-08-24)",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           46 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Platinum\nCPU family:                              6\nModel:                                   85\nThread(s) per core:                      2\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                4\nBogoMIPS:                                5000.00\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch pti fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap clflushopt clwb avx512cd avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               32 KiB (1 instance)\nL1i cache:                               32 KiB (1 instance)\nL2 cache:                                1 MiB (1 instance)\nL3 cache:                                33 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Unknown: Dependent on hypervisor status\nVulnerability Indirect target selection: Mitigation; Aligned branch/return thunks\nVulnerability Itlb multihit:             KVM: Mitigation: VMX unsupported\nVulnerability L1tf:                      Mitigation; PTE Inversion\nVulnerability Mds:                       Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nVulnerability Meltdown:                  Mitigation; PTI\nVulnerability Mmio stale data:           Vulnerable: Clear CPU buffers attempted, no microcode; SMT Host state unknown\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Vulnerable\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Retpoline\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected"
+  },
+  "python": "3.13.5",
+  "redis": "Redis server v=8.0.2 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=b843bbd074c0e1da",
+  "kit": {
+    "verified_files": 13,
+    "kit_sha256": "8e78b2e9282dd5aca3c6ae5ea0e9a4db754edf87a25e4ff30bd8c68af0e9e7e3"
+  },
+  "profile": "lec058",
+  "tracks": [
+    "C_live_10"
+  ],
+  "trace_mode": "audit",
+  "redis_lua_us": 80.72,
+  "burst_matrix": {
+    "kernel_release": "6.12.105+deb13-amd64",
+    "kernel_version": "#1 SMP PREEMPT_DYNAMIC Debian 6.12.105-1 (2026-08-24)",
+    "order_a_tests": [
+      {
+        "label": "eq_quota",
+        "cpu_max": "5000 10000",
+        "write_burst": 5000,
+        "status": "accepted",
+        "readback_burst": "5000",
+        "error": ""
+      },
+      {
+        "label": "quota_plus_1",
+        "cpu_max": "5000 10000",
+        "write_burst": 5001,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      },
+      {
+        "label": "eq_period",
+        "cpu_max": "5000 10000",
+        "write_burst": 10000,
+        "status": "errno_22",
+        "readback_burst": "5000",
+        "error": "[Errno 22] Invalid argument"
+      }
+    ],
+    "order_b_shrink_test": {
+      "initial_cpu_max": "25000 50000",
+      "initial_burst": 25000,
+      "shrink_target": "5000 10000",
+      "status": "errno_22",
+      "readback_cpu_max": "25000 50000",
+      "readback_burst": "25000",
+      "error": "[Errno 22] Invalid argument"
+    },
+    "runtime_effective_probe": {
+      "baseline_b0": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 102279310,
+          "cpu_ns": 50402127,
+          "first_stall_rel_ns": 4625604,
+          "first_stall_cpu_ns": 2370535,
+          "first_stall_gap_ns": 2654646,
+          "max_gap_ms": 6.6544,
+          "sink": 753895171947142696
+        },
+        "cg_delta": {
+          "usage_usec": 68716,
+          "nr_periods": 47,
+          "nr_throttled": 18,
+          "throttled_usec": 51827,
+          "nr_bursts": 0,
+          "burst_usec": 0
+        }
+      },
+      "burst_bq": {
+        "worker": {
+          "mode": "burst_probe",
+          "wall_ns": 101391394,
+          "cpu_ns": 53125014,
+          "first_stall_rel_ns": 5737957,
+          "first_stall_cpu_ns": 5748535,
+          "first_stall_gap_ns": 654568,
+          "max_gap_ms": 6.656,
+          "sink": 11815354826859422325
+        },
+        "cg_delta": {
+          "usage_usec": 71510,
+          "nr_periods": 47,
+          "nr_throttled": 18,
+          "throttled_usec": 48221,
+          "nr_bursts": 2,
+          "burst_usec": 5000
+        }
+      }
+    },
+    "supported": true
+  },
+  "plan": {
+    "C_live_10": [
+      {
+        "track": "C_live_10",
+        "block": 0,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 63983,
+        "jitter_seed": 969312920
+      },
+      {
+        "track": "C_live_10",
+        "block": 0,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 63983,
+        "jitter_seed": 465759636
+      },
+      {
+        "track": "C_live_10",
+        "block": 0,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 63983,
+        "jitter_seed": 775795544
+      },
+      {
+        "track": "C_live_10",
+        "block": 0,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 63983,
+        "jitter_seed": 294445844
+      },
+      {
+        "track": "C_live_10",
+        "block": 1,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 24873,
+        "jitter_seed": 48737238
+      },
+      {
+        "track": "C_live_10",
+        "block": 1,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 24873,
+        "jitter_seed": 533813445
+      },
+      {
+        "track": "C_live_10",
+        "block": 1,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 24873,
+        "jitter_seed": 487314185
+      },
+      {
+        "track": "C_live_10",
+        "block": 1,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 24873,
+        "jitter_seed": 472522733
+      },
+      {
+        "track": "C_live_10",
+        "block": 2,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 87194,
+        "jitter_seed": 839334903
+      },
+      {
+        "track": "C_live_10",
+        "block": 2,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 87194,
+        "jitter_seed": 171891661
+      },
+      {
+        "track": "C_live_10",
+        "block": 2,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 87194,
+        "jitter_seed": 289183082
+      },
+      {
+        "track": "C_live_10",
+        "block": 2,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 87194,
+        "jitter_seed": 123097348
+      },
+      {
+        "track": "C_live_10",
+        "block": 3,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 21045,
+        "jitter_seed": 962191367
+      },
+      {
+        "track": "C_live_10",
+        "block": 3,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 21045,
+        "jitter_seed": 727514579
+      },
+      {
+        "track": "C_live_10",
+        "block": 3,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 21045,
+        "jitter_seed": 887396327
+      },
+      {
+        "track": "C_live_10",
+        "block": 3,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 21045,
+        "jitter_seed": 1055919779
+      },
+      {
+        "track": "C_live_10",
+        "block": 4,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 20622,
+        "jitter_seed": 322931767
+      },
+      {
+        "track": "C_live_10",
+        "block": 4,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 20622,
+        "jitter_seed": 612405788
+      },
+      {
+        "track": "C_live_10",
+        "block": 4,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 20622,
+        "jitter_seed": 576786244
+      },
+      {
+        "track": "C_live_10",
+        "block": 4,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 20622,
+        "jitter_seed": 719308487
+      },
+      {
+        "track": "C_live_10",
+        "block": 5,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 46272,
+        "jitter_seed": 261954643
+      },
+      {
+        "track": "C_live_10",
+        "block": 5,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 46272,
+        "jitter_seed": 140567703
+      },
+      {
+        "track": "C_live_10",
+        "block": 5,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 46272,
+        "jitter_seed": 25792822
+      },
+      {
+        "track": "C_live_10",
+        "block": 5,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 46272,
+        "jitter_seed": 921945854
+      },
+      {
+        "track": "C_live_10",
+        "block": 6,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 65908,
+        "jitter_seed": 992427516
+      },
+      {
+        "track": "C_live_10",
+        "block": 6,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 65908,
+        "jitter_seed": 1002425564
+      },
+      {
+        "track": "C_live_10",
+        "block": 6,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 65908,
+        "jitter_seed": 136629726
+      },
+      {
+        "track": "C_live_10",
+        "block": 6,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 65908,
+        "jitter_seed": 478474933
+      },
+      {
+        "track": "C_live_10",
+        "block": 7,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 15570,
+        "jitter_seed": 455755708
+      },
+      {
+        "track": "C_live_10",
+        "block": 7,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 15570,
+        "jitter_seed": 890875529
+      },
+      {
+        "track": "C_live_10",
+        "block": 7,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 15570,
+        "jitter_seed": 467812770
+      },
+      {
+        "track": "C_live_10",
+        "block": 7,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "closed",
+          "burst",
+          "closed",
+          "burst"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 15570,
+        "jitter_seed": 1034642660
+      },
+      {
+        "track": "C_live_10",
+        "block": 8,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 75247,
+        "jitter_seed": 307931474
+      },
+      {
+        "track": "C_live_10",
+        "block": 8,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 75247,
+        "jitter_seed": 120853396
+      },
+      {
+        "track": "C_live_10",
+        "block": 8,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 75247,
+        "jitter_seed": 557619257
+      },
+      {
+        "track": "C_live_10",
+        "block": 8,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 75247,
+        "jitter_seed": 1001292913
+      },
+      {
+        "track": "C_live_10",
+        "block": 9,
+        "order": 0,
+        "workload": "redis_lua",
+        "arm": "H100",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 26587,
+        "jitter_seed": 634458811
+      },
+      {
+        "track": "C_live_10",
+        "block": 9,
+        "order": 1,
+        "workload": "redis_lua",
+        "arm": "H5",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 26587,
+        "jitter_seed": 485434846
+      },
+      {
+        "track": "C_live_10",
+        "block": 9,
+        "order": 2,
+        "workload": "redis_lua",
+        "arm": "APC_rate_2w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 26587,
+        "jitter_seed": 43102450
+      },
+      {
+        "track": "C_live_10",
+        "block": 9,
+        "order": 3,
+        "workload": "redis_lua",
+        "arm": "APC_rate_1w",
+        "arrival": "periodic_200ms",
+        "poisson_rps": 3000.0,
+        "stages": [
+          "burst",
+          "closed",
+          "burst",
+          "closed"
+        ],
+        "stage_s": 45.0,
+        "warm_s": 5.0,
+        "offset_us": 26587,
+        "jitter_seed": 1055584379
+      }
+    ]
+  }
+}
